@@ -31,8 +31,64 @@ class Routing(unittest.TestCase):
         self.assertEqual(results["routed"]["model_bytes"],3084)
         self.assertEqual(results["routed"]["reread_bytes"],252)
         for v in results.values():
+            self.assertEqual(v["provenance_failures"],{})
+            self.assertEqual(v["answer_and_support_matches"],v["accepted"])
             self.assertIsNone(v["allocated_cost"])
             self.assertEqual(v["model_rows"],v["missing_costs"])
+
+    def test_changed_facts_keep_the_stored_decision_but_fail_acceptance(self):
+        cases = [
+            ("left","X1","b","Final run 11 accepted 99 jobs."),
+            ("right","R2","c","Consumer tests pass for fractional milliseconds."),
+            ("left","C1","a","P recorded 40 passes in 2 hours."),
+            ("left","X1","b",self.d["outputs"]["left"]["X2"]["b"]),
+            ("left","X1","b",self.d["outputs"]["thin_left"]["X1"]["b"]),
+            ("left","X1","b","Run 11 had 38 final acceptances."),
+        ]
+        for role,k,letter,change in cases:
+            with self.subTest(change=change):
+                report = self.d["outputs"][role][k]
+                original = report[letter]
+                report[letter] = change
+                results = r.score(self.d)
+                report[letter] = original
+                split = results["split"]
+                self.assertEqual(split["answer_and_support_matches"],12)
+                self.assertEqual(split["accepted"],11)
+                self.assertEqual(split["defects"],{k:["provenance"]})
+                self.assertEqual(split["provenance_failures"],{k:[f"{role}/{letter}"]})
+                self.assertEqual(results["compressed"]["provenance_failures"],{})
+
+    def test_every_reported_fact_is_checked(self):
+        checked = 0
+        for arm in ("split","compressed"):
+            for role in r.ARMS[arm][:2]:
+                for k,report in self.d["outputs"][role].items():
+                    for letter,original in report.items():
+                        with self.subTest(arm=arm,role=role,k=k,letter=letter):
+                            report[letter] = original+"?"
+                            result = r.score(self.d)[arm]
+                            report[letter] = original
+                            self.assertEqual(result["provenance_failures"],{k:[f"{role}/{letter}"]})
+                            checked += 1
+        self.assertEqual(checked,54)
+
+    def test_changed_case_even_if_reports_match_the_new_text(self):
+        change = "Producer tests pass for integer seconds."
+        self.d["cases"]["R2"]["evidence"]["a"] = change
+        for role in ("left","thin_left"):
+            self.d["outputs"][role]["R2"]["a"] = change
+        results = r.score(self.d)
+        for arm in ("split","compressed"):
+            self.assertEqual(results[arm]["provenance_failures"],{"R2":["changed case"]})
+
+    def test_added_or_dropped_uncited_facts(self):
+        self.d["outputs"]["right"]["X1"]["c"] = self.d["cases"]["X1"]["evidence"]["c"]
+        del self.d["outputs"]["thin_right"]["X1"]["c"]
+        results = r.score(self.d)
+        self.assertEqual(results["split"]["provenance_failures"],{"X1":["right/c"]})
+        self.assertEqual(results["compressed"]["provenance_failures"],{"X1":["thin_right/c"]})
+        self.assertEqual(results["compressed"]["accepted"],9)
 
     def test_unsupported_success(self):
         self.d["outputs"]["solo"]["X4"] = ["14","a"]

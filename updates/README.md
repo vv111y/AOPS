@@ -41,6 +41,10 @@ For a finding, use four paragraphs beginning with `**Source** — `, `**Finding*
 
 For a contribution, use `**Status** — `, `**Contribution** — ` and `**Evaluation** — `. Use exactly one of Question, Proposal, Requirement, Decision, Correction, Observation or Hypothesis. Record the owner's meaning, including uncertainty and date if known. Editorial tests belong in Evaluation. See the [contributions example](contributions/2026-12-19.md).
 
+## Planning review
+
+During a project review, run `python3 kb.py --decisions` and assign each pending contribution to a [decision](../DECISIONS.md), retaining its original status. Check the [plan](../PROJECT_PLAN.md) when a correction or new result changes a recommendation. Routine publishers can continue adding dated files independently.
+
 ## Safe publication and replay
 
 One producer owns each stream. The daily reconciliation handles the daily briefing and owner contributions, and repairs missed podcast and harness records after the primary writer finishes. Reconcile the expected path before writing. Use create-only for new files. If a prior contribution is already covered, keep the existing ID. If adding a missing item to a completed file, append the next section using a fresh blob SHA. Preserve existing text and identifiers. Never replace a whole file from a stale copy. On conflict or lost acknowledgement, read the destination and reconcile the actual entries before any further write. Verify the saved file on main. Keep failures independent of briefing delivery.

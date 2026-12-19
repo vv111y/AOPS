@@ -116,6 +116,34 @@ def updates(topics, cards=()):
                 rows.append(row)
     return sorted(rows, reverse=True)
 
+def decisions(rows):
+    sources = {row[1]:row for row in rows}
+    sections = re.split(r"^## ",(root / "DECISIONS.md").read_text(encoding="utf-8"),flags=re.M)[1:]
+    assigned, entries = set(), {}
+    for section in sections:
+        heading,*body = re.split(r"\n\s*\n",section.strip())
+        ident,sep,title = heading.partition(" · ")
+        if not re.fullmatch(r"A\d{2,}",ident) or ident in entries or not sep or not title:
+            raise ValueError(f"Bad or repeated decision ID in {heading}")
+        fields = [re.fullmatch(r"\*\*(.+?)\*\* — (.+)",p) for p in body]
+        if len(fields)!=4 or not all(fields):
+            raise ValueError(f"Expected four decision fields in {ident}")
+        labels = [f[1] for f in fields]
+        stage = labels[1]
+        if labels!=["Inputs",stage,"Observed","Revisit"] or stage not in ("Local practice","Trial","Waiting","Retired"):
+            raise ValueError(f"Check decision fields in {ident}")
+        refs = re.findall(r"\[([^]]+)\]\(([^)]+)\)",fields[0][2])
+        if not refs:
+            raise ValueError(f"Missing inputs for {ident}")
+        for key,target in refs:
+            if key not in sources or "#" not in target or target.split("#")[-1].split("--")[0]!=key.lower():
+                raise ValueError(f"Check source {key} in {ident}")
+            assigned.add(key)
+        entries[ident] = (title,stage,section.strip())
+    if not entries:
+        raise ValueError("Missing decision register")
+    return entries,sorted(key for key in sources if key.startswith("C") and key not in assigned)
+
 def public_link(parts):
     host = (parts.hostname or "").rstrip(".")
     if parts.scheme != "https" or not host or parts.username is not None: return False
@@ -155,14 +183,20 @@ def main():
     parser.add_argument("terms",nargs="*")
     parser.add_argument("--topic")
     parser.add_argument("--stream", choices=sorted(streams))
+    parser.add_argument("--decisions",action="store_true",help="Search operating decisions and show unassigned owner inputs")
     parser.add_argument("--full", action="store_true")
     parser.add_argument("--build", action="store_true")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
+    if args.decisions and (args.stream or args.topic):
+        parser.error("Use --decisions separately from --stream and --topic")
     cards, labels = collect()
     recent = updates(labels, cards)
     if args.topic and args.topic not in labels: parser.error("Use one of " + ", ".join(labels))
     if args.build: index.write_text(render(cards,labels),encoding="utf-8")
+    if args.check or args.decisions:
+        entries,pending = decisions(cards+recent)
+        print(f"{len(entries)} decisions, unassigned owner inputs: {', '.join(pending) or 'none'}")
     if args.check:
         if index.read_text(encoding="utf-8") != render(cards,labels):
             raise SystemExit("Index stale. Run python3 kb.py --build")
@@ -171,6 +205,13 @@ def main():
         for name,(prefix,_,_) in streams.items():
             days = [r[0] for r in recent if r[1].startswith(prefix)]
             print(f"{name}: records={len(days)} dates={len(set(days))} latest={max(days,default='none')}")
+        slots = {r[1][1:13] for r in recent if r[1].startswith("D")}
+        print(f"Podcast UTC slots with entries: {len(slots)}, latest={max(slots,default='none')}")
+    if args.decisions:
+        for ident,(title,stage,section) in entries.items():
+            if all(t.casefold() in section.casefold() for t in args.terms):
+                print("## "+section+"\n" if args.full else f"{ident} | {stage} | {title}")
+        return
     if args.terms or args.topic or args.stream or not (args.check or args.build):
         for day, key, topic, title, author, state, item in sorted(cards+recent, reverse=True):
             if args.stream and not key.startswith(streams[args.stream][0]): continue

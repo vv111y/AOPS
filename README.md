@@ -4,6 +4,8 @@ A research and engineering knowledge base for deciding **what to delegate, how t
 
 [Ongoing updates](updates/README.md) · [Founding catalogue](evidence/README.md) · [Choose an experiment](lab/experiments.md) · [Check source quality and coverage](METHOD.md) · [Contribute](AGENTS.md)
 
+[Overall project plan](PROJECT_PLAN.md) · [Decisions and outstanding evidence](DECISIONS.md)
+
 ## Follow the work
 
 [Daily briefing](updates/daily/README.md) · [Podcast findings](https://github.com/vv111y/AOPS/tree/main/updates/podcasts) · [Harness briefings](updates/harness/README.md) · [Owner contributions](https://github.com/vv111y/AOPS/tree/main/updates/contributions)
@@ -41,6 +43,7 @@ python3 kb.py --stream daily --topic learning
 python3 kb.py --stream contributions
 python3 kb.py --stream harness --full
 python3 kb.py --full P134
+python3 kb.py --decisions
 python3 kb.py --check
 python3 lab/replay.py
 python3 lab/interruptions.py
