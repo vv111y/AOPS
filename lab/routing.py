@@ -1,4 +1,5 @@
 import argparse
+from hashlib import sha256
 import json
 import random
 import re
@@ -10,8 +11,56 @@ ROLES = ("solo","first","second","left","right","selector","integrator","escalat
 ARMS = {"single":["solo"], "independent":["first","second","selector"],
         "split":["left","right","integrator"], "routed":["parser","escalation"], "compressed":["thin_left","thin_right","thin_lead"]}
 
+REVIEWED_CASES = {
+    "X1": ("b", "bc", "1e088aeeea77e840739eadf815b7f1035e3c70df2b21d37ad7d20b91d7c6a482"),
+    "X2": ("abc", "ac", "502584ae2f3666d5bde4392931893b8150c652d443e4fcd9d1a27ee23097be7b"),
+    "X3": ("a", "ac", "afd5b9189e583b238b367160b38d8b7455b8787f61d50bfe6dfefbf07ec7994f"),
+    "X4": ("ac", "ac", "a20f7d61fa5ba7064d4b5340a286e99e90f0167abeba5bfa42768154783ea21a"),
+    "C1": ("ad", "ad", "4ce6a62c1fea37a6c894ec16af6dcb6f01fd613e7086b90d88d67353b4275bbb"),
+    "C2": ("ac", "ac", "08fc77a28e2eb406a37b0b0133b90c1080b0159be555f65e6ba8089900e2a012"),
+    "C3": ("abd", "bd", "542a1e89897723b6626ff0a0a190df9fb138354130ca874e2081164e150db4a3"),
+    "C4": ("abcd", "bc", "23a7a80861a020896efe3b0feff647d71870c565e71bcd9fa71c544c4f4f4e97"),
+    "R1": ("bcd", "bd", "785ab63f595bf8837b9125f1ae1bf0a3cca69bb88090c684cbbc299e916c279e"),
+    "R2": ("abc", "ac", "496cba290f37078409f17e0b8b06aeca6cc94ca57451f4e91dbc1f45ef791836"),
+    "R3": ("ac", "ac", "1d6613dccae9a051f95cf51d168bd5f4d09395c65888fb1266101a24349aa4c5"),
+    "R4": ("abcd", "bd", "372f67a4c956914cbbeced5719df7d550a4814606cdd2e2910e2f290e462cb82"),
+}
+SPLIT_PARAPHRASES = {
+    ("X1", "b"): "Final run 11 accepted 38 jobs.",
+    ("X2", "a"): "Run 23 preview accepted 9 jobs.",
+    ("X2", "b"): "Final count of 6 belongs to run 22.",
+    ("X3", "a"): "Final run 36 accepted 5 jobs.",
+    ("X4", "a"): "Original final run 45 accepted 12 jobs.",
+    ("C1", "a"): "P recorded 40 passes in 2 hours on validation.",
+    ("C2", "a"): "Current signed release 7 policy specifies 14 days.",
+    ("C3", "a"): "Revision K has a green check.",
+    ("C3", "b"): "The board nominates only revision L.",
+    ("R2", "b"): "Producer exports UTC instants.",
+    ("R4", "a"): "Both flags off passes.",
+}
+
 def encode(value):
     return json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()
+
+def handoff_failures(k,case,arm,out):
+    if k not in REVIEWED_CASES:
+        return ["unreviewed case"]
+    split, compressed, digest = REVIEWED_CASES[k]
+    if sha256(encode(case)).hexdigest()!=digest:
+        return ["changed case"]
+    labels = split if arm=="split" else compressed
+    failures = []
+    for role,shard in zip(ARMS[arm][:2],("ab","cd")):
+        report = out[role][k]
+        for letter in shard:
+            expected = None
+            if letter in labels:
+                expected = case["evidence"][letter]
+                if arm=="split":
+                    expected = SPLIT_PARAPHRASES.get((k,letter),expected)
+            if report.get(letter)!=expected:
+                failures.append(f"{role}/{letter}")
+    return failures
 
 def route(case):
     q = re.fullmatch(r"Report the final count of accepted jobs for run (\d+)\. Options (\d+), (\d+), (\d+)\.",case["question"])
@@ -96,6 +145,8 @@ def validated(d):
 def study(d,arm,inputs):
     roles, out = ARMS[arm], d["outputs"]
     requests, events, defects = [], [], {}
+    provenance_failures = {}
+    answer_and_support_matches = 0
     by_class = {}
     fresh = duplicate = absent = reread = 0
     for k,case in d["cases"].items():
@@ -133,8 +184,14 @@ def study(d,arm,inputs):
             issues.append("answer")
         if decision[1]!=expected[1]:
             issues.append("support")
-        if arm in ("split","compressed") and set(decision[1])-left-right:
-            issues.append("unseen citation")
+        answer_and_support_matches += int(not issues)
+        if arm in ("split","compressed"):
+            if set(decision[1])-left-right:
+                issues.append("unseen citation")
+            failures = handoff_failures(k,case,arm,out)
+            if failures:
+                provenance_failures[k] = failures
+                issues.append("provenance")
         if issues:
             defects[k] = issues
         group["accepted"] += int(not issues)
@@ -142,6 +199,7 @@ def study(d,arm,inputs):
     ledger = reconcile(dict(requests=requests,events=events))
     m = ledger["metrics"]
     return dict(accepted=ledger["accepted"],defects=defects,by_class=by_class,
+                answer_and_support_matches=answer_and_support_matches,provenance_failures=provenance_failures,
                 model_rows=m["model_bytes"]["expected"],model_bytes=m["model_bytes"]["total"],
                 parser_bytes=m.get("parser_bytes",{}).get("total",0),reread_bytes=reread,
                 allocated_cost=m["allocated_cost"]["total"], missing_costs=len(m["allocated_cost"]["missing"]),

@@ -39,7 +39,7 @@ Interview · Brain Inspired #252, 40:02–47:30
 
 Zhang explains how [Temporal Mapper](https://bdl.stanford.edu/papers/tmapper/) reconstructs transitions between recurring states from time-series data. Its authors tested recovery against a simulated system with known transitions.
 
-**Limit** — Exploratory analogy. The evidence concerns neural dynamics. No agent-workflow benefit was measured.
+**Limit** — Exploratory analogy. The evidence concerns neural dynamics. No agent-workflow benefit was measured. The [follow-up](../updates/podcasts/2026-12-19-1800.md#d202612191800-01--verification--infer-recurrent-execution-regimes-from-temporally-ordered-traces) adds context to the same source.
 
 **Test** — Only if simpler alarms miss recurring failures, compare inferred transitions with retry counts on labeled runs. Require earlier warning at a fixed false-alarm rate.
 

@@ -1,10 +1,12 @@
 # Working on AOPS
 
-Read [README.md](README.md), [METHOD.md](METHOD.md), the relevant topic and current GitHub work before editing. Select a bounded decision, check active ownership and name the evidence that would change the answer. One integrator owns shared files and the generated index.
+Read [README.md](README.md), the [project plan](PROJECT_PLAN.md), [METHOD.md](METHOD.md), the relevant topic and current GitHub work before editing. Select a bounded decision, check active ownership and name the evidence that would change the answer. One integrator owns shared files and the generated index.
 
 Use only public references and synthetic examples. Keep raw transcripts, personal context, private system details, internal URLs and credentials out of commits, issues and pull requests. AOPS makes research recommendations. Changes to another project or a live system need that project's authority.
 
 For recurring findings and owner contributions, follow the [dated update format](updates/README.md). Add a self-contained file under the assigned stream. Search discovers it directly. Public-safe paraphrases of explicit owner contributions are permitted. Do not publish private context or convert inferred preferences into instructions.
+
+For planning reviews, check [decisions](DECISIONS.md) against the latest inputs and outcomes. Route new owner contributions, check unresolved work and update the current queue. Leave automatic intake independent of this review.
 
 For changes to the founding catalogue, edit the topic pages under `evidence/` and regenerate their index with `python3 kb.py --build`. Preserve IDs. Compare new claims with existing ones by meaning and source. Label reported outcomes, limitations, proposals and local results separately.
 

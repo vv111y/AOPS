@@ -2,6 +2,8 @@
 
 All seven studies now have local results. The five linked reports below cover the latest round. The [R0 exercise](recovery.md), [E1 accounting check](effort.md) and [R1 interruption trial](interruptions.md) establish the earlier baselines. These experiments can rule out a bad shortcut or expose a missing test. They cannot authorize paid work, private data access or a deployment change.
 
+See the [decision register](../DECISIONS.md) for recommendations and the [project plan](../PROJECT_PLAN.md) for who can act on them.
+
 ## Current decisions · 19 December 2026
 
 | Study | What happened | Decision and remaining evidence |
