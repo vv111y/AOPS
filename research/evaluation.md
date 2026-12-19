@@ -50,3 +50,5 @@ B is attractive if a reliable verifier can select a correct candidate. Without t
 | [Demirer, Musolff and Yang, NBER working paper, September 2026 revision](https://www.nber.org/papers/w35275) | In a matched observational study of over 500,000 developers, estimated cumulative gains across tool generations reached about 240% for commits and 30% for releases. Selection remains possible, and releases differ in value. | Track the conversion from accepted work to delivered work. If commits rise and releases stall, measure review, integration and deployment queues before increasing worker count. |
 
 Do not pool these percentages. Each measures a different outcome under different conditions. A useful local finding states which requests benefited, who performed the remaining work, and what failed after acceptance.
+
+The [verification trial](../lab/verification.md) found a defect missed by both the full suite and a proposed shortcut. An independent requirement exposed it.

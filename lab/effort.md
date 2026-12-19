@@ -50,4 +50,4 @@ Use `python3 lab/effort.py batch.json` for a file or `-` for standard input. Exp
 
 ## Decision boundary
 
-The [E1 routing trial](experiments.md#e1-can-routing-save-total-effort) can use this check on normalized batches. It cannot detect work absent from both dispatch and metering, verify provider prices, adjudicate acceptance, or reserve a live budget. A synthetic saving gives no basis for changing the model mix. Before comparing live routes, verify that the controller records child starts and terminated attempts independently, reconcile a sample against provider records and decide the quality and attention limits in advance.
+The [routing pilot](routing.md) uses this check on normalized batches. It cannot detect work absent from both dispatch and metering, verify provider prices, adjudicate acceptance, or reserve a live budget. A synthetic saving gives no basis for changing the model mix. Before comparing live routes, verify that the controller records child starts and terminated attempts independently, reconcile a sample against provider records and decide the quality and attention limits in advance.

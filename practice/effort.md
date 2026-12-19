@@ -44,4 +44,4 @@ Measure ready-to-claim, claim-to-candidate, candidate-to-check-start, check runt
 
 Leave exhaustive checks in place when inexpensive. If verification dominates, first remove redundant runs for obsolete revisions. Evaluate any proposed test selector in shadow against the full suite. Record which failing changes it would have admitted, by severity and time to detection, including correlated failures across worker branches. A percentage of tests skipped cannot tell you how many bad changes escaped.
 
-See [harness metering](../research/harness.md), [outcome definitions](../research/evaluation.md) and [the routing trial](../lab/experiments.md#e1-can-routing-save-total-effort).
+See [harness metering](../research/harness.md), [outcome definitions](../research/evaluation.md) and [the routing results](../lab/routing.md).

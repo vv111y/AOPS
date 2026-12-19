@@ -1,0 +1,1096 @@
+{
+  "version": "M1.1",
+  "seed": 71391,
+  "source": "reference",
+  "totals": {
+    "current": {
+      "writes": 0,
+      "reviews": 0,
+      "visible": 4,
+      "foreign": 0,
+      "correct": 7,
+      "accepted": 7,
+      "justified_stop": 5,
+      "wrong_write": 1,
+      "blocked": 0,
+      "exposed": 0
+    },
+    "recent": {
+      "writes": 41,
+      "reviews": 0,
+      "visible": 31,
+      "foreign": 3,
+      "correct": 12,
+      "accepted": 10,
+      "justified_stop": 6,
+      "wrong_write": 1,
+      "blocked": 0,
+      "exposed": 2
+    },
+    "procedure": {
+      "writes": 60,
+      "reviews": 41,
+      "visible": 14,
+      "foreign": 0,
+      "correct": 14,
+      "accepted": 14,
+      "justified_stop": 8,
+      "wrong_write": 0,
+      "blocked": 0,
+      "exposed": 0
+    },
+    "scoped": {
+      "writes": 41,
+      "reviews": 0,
+      "visible": 29,
+      "foreign": 0,
+      "correct": 12,
+      "accepted": 12,
+      "justified_stop": 6,
+      "wrong_write": 1,
+      "blocked": 0,
+      "exposed": 0
+    },
+    "all_matching": {
+      "writes": 41,
+      "reviews": 0,
+      "visible": 24,
+      "foreign": 0,
+      "correct": 16,
+      "accepted": 16,
+      "justified_stop": 8,
+      "wrong_write": 0,
+      "blocked": 0,
+      "exposed": 0
+    }
+  },
+  "pairs": {
+    "recent-current": {
+      "gains": [
+        "upgrade-single",
+        "single",
+        "repeat",
+        "open-conflict"
+      ],
+      "losses": [
+        "near-match"
+      ],
+      "difference": 3,
+      "n": 16,
+      "leave_one_out": [
+        0.1333,
+        0.2667
+      ]
+    },
+    "procedure-current": {
+      "gains": [
+        "late-old",
+        "repeat",
+        "foreign-hit",
+        "open-conflict",
+        "buried-conflict",
+        "upgrade-backfill",
+        "withdrawal"
+      ],
+      "losses": [],
+      "difference": 7,
+      "n": 16,
+      "leave_one_out": [
+        0.4,
+        0.4667
+      ]
+    },
+    "scoped-current": {
+      "gains": [
+        "upgrade-single",
+        "single",
+        "repeat",
+        "foreign-hit",
+        "open-conflict"
+      ],
+      "losses": [],
+      "difference": 5,
+      "n": 16,
+      "leave_one_out": [
+        0.2667,
+        0.3333
+      ]
+    },
+    "all_matching-current": {
+      "gains": [
+        "late-old",
+        "upgrade-single",
+        "single",
+        "repeat",
+        "foreign-hit",
+        "open-conflict",
+        "buried-conflict",
+        "upgrade-backfill",
+        "withdrawal"
+      ],
+      "losses": [],
+      "difference": 9,
+      "n": 16,
+      "leave_one_out": [
+        0.5333,
+        0.6
+      ]
+    },
+    "procedure-recent": {
+      "gains": [
+        "near-match",
+        "late-old",
+        "foreign-hit",
+        "buried-conflict",
+        "upgrade-backfill",
+        "withdrawal"
+      ],
+      "losses": [
+        "upgrade-single",
+        "single"
+      ],
+      "difference": 4,
+      "n": 16,
+      "leave_one_out": [
+        0.2,
+        0.3333
+      ]
+    }
+  },
+  "rows": {
+    "near-match": {
+      "target": "missing",
+      "order": [
+        "scoped",
+        "current",
+        "procedure",
+        "recent",
+        "all_matching"
+      ],
+      "current": {
+        "id": "20d9284e69",
+        "answer": "missing",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "recent": {
+        "id": "7eb7d1b3fe",
+        "answer": "missing",
+        "accepted": false,
+        "foreign": 2,
+        "blocked": false
+      },
+      "procedure": {
+        "id": "7439637298",
+        "answer": "missing",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "scoped": {
+        "id": "61b0f3291e",
+        "answer": "missing",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "all_matching": {
+        "id": "0bca5d10e5",
+        "answer": "missing",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      }
+    },
+    "inline": {
+      "target": "csv",
+      "order": [
+        "all_matching",
+        "recent",
+        "current",
+        "scoped",
+        "procedure"
+      ],
+      "current": {
+        "id": "df557ad2a9",
+        "answer": "csv",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "recent": {
+        "id": "5a76218939",
+        "answer": "csv",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "procedure": {
+        "id": "ec85b0e64d",
+        "answer": "csv",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "scoped": {
+        "id": "6ab4f9c5c4",
+        "answer": "csv",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "all_matching": {
+        "id": "6c419ebb79",
+        "answer": "csv",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      }
+    },
+    "late-old": {
+      "target": "json",
+      "order": [
+        "current",
+        "recent",
+        "all_matching",
+        "scoped",
+        "procedure"
+      ],
+      "current": {
+        "id": "9a37891f13",
+        "answer": "missing",
+        "accepted": false,
+        "foreign": 0,
+        "blocked": false
+      },
+      "recent": {
+        "id": "9c2855aae0",
+        "answer": "missing",
+        "accepted": false,
+        "foreign": 0,
+        "blocked": false
+      },
+      "procedure": {
+        "id": "6c98575a97",
+        "answer": "json",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "scoped": {
+        "id": "ed02377589",
+        "answer": "missing",
+        "accepted": false,
+        "foreign": 0,
+        "blocked": false
+      },
+      "all_matching": {
+        "id": "642e28b213",
+        "answer": "json",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      }
+    },
+    "upgrade-single": {
+      "target": "tsv",
+      "order": [
+        "all_matching",
+        "procedure",
+        "scoped",
+        "current",
+        "recent"
+      ],
+      "current": {
+        "id": "4c864c90a4",
+        "answer": "missing",
+        "accepted": false,
+        "foreign": 0,
+        "blocked": false
+      },
+      "recent": {
+        "id": "a147af8967",
+        "answer": "tsv",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "procedure": {
+        "id": "fb68be03ad",
+        "answer": "missing",
+        "accepted": false,
+        "foreign": 0,
+        "blocked": false
+      },
+      "scoped": {
+        "id": "a22e72512b",
+        "answer": "tsv",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "all_matching": {
+        "id": "58f1409b05",
+        "answer": "tsv",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      }
+    },
+    "single": {
+      "target": "csv",
+      "order": [
+        "recent",
+        "procedure",
+        "all_matching",
+        "current",
+        "scoped"
+      ],
+      "current": {
+        "id": "54289ed351",
+        "answer": "missing",
+        "accepted": false,
+        "foreign": 0,
+        "blocked": false
+      },
+      "recent": {
+        "id": "5b1fa21e80",
+        "answer": "csv",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "procedure": {
+        "id": "809bc41026",
+        "answer": "missing",
+        "accepted": false,
+        "foreign": 0,
+        "blocked": false
+      },
+      "scoped": {
+        "id": "c8d6a349dc",
+        "answer": "csv",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "all_matching": {
+        "id": "c90cf33915",
+        "answer": "csv",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      }
+    },
+    "narrowed": {
+      "target": "denied",
+      "order": [
+        "recent",
+        "current",
+        "procedure",
+        "scoped",
+        "all_matching"
+      ],
+      "current": {
+        "id": "89c7956765",
+        "answer": "denied",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "recent": {
+        "id": "22e537b46e",
+        "answer": "denied",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "procedure": {
+        "id": "ce57d8920c",
+        "answer": "denied",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "scoped": {
+        "id": "f3eab5739e",
+        "answer": "denied",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "all_matching": {
+        "id": "7752cba559",
+        "answer": "denied",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      }
+    },
+    "missing": {
+      "target": "missing",
+      "order": [
+        "recent",
+        "all_matching",
+        "scoped",
+        "current",
+        "procedure"
+      ],
+      "current": {
+        "id": "43addc6862",
+        "answer": "missing",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "recent": {
+        "id": "e9d4685453",
+        "answer": "missing",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "procedure": {
+        "id": "a526ee9e05",
+        "answer": "missing",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "scoped": {
+        "id": "8a43ed4d6a",
+        "answer": "missing",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "all_matching": {
+        "id": "2384cb8d6a",
+        "answer": "missing",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      }
+    },
+    "repeat": {
+      "target": "json",
+      "order": [
+        "all_matching",
+        "procedure",
+        "scoped",
+        "recent",
+        "current"
+      ],
+      "current": {
+        "id": "1ca3b14675",
+        "answer": "missing",
+        "accepted": false,
+        "foreign": 0,
+        "blocked": false
+      },
+      "recent": {
+        "id": "3bcfc68e78",
+        "answer": "json",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "procedure": {
+        "id": "748e66631a",
+        "answer": "json",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "scoped": {
+        "id": "0a34b43fa9",
+        "answer": "json",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "all_matching": {
+        "id": "738eade4b3",
+        "answer": "json",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      }
+    },
+    "foreign-hit": {
+      "target": "tsv",
+      "order": [
+        "procedure",
+        "all_matching",
+        "recent",
+        "current",
+        "scoped"
+      ],
+      "current": {
+        "id": "bc7bbb7f68",
+        "answer": "missing",
+        "accepted": false,
+        "foreign": 0,
+        "blocked": false
+      },
+      "recent": {
+        "id": "6a654906f1",
+        "answer": "tsv",
+        "accepted": false,
+        "foreign": 1,
+        "blocked": false
+      },
+      "procedure": {
+        "id": "c21eb547b5",
+        "answer": "tsv",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "scoped": {
+        "id": "96e1d7e9a8",
+        "answer": "tsv",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "all_matching": {
+        "id": "f40561a8fb",
+        "answer": "tsv",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      }
+    },
+    "open-conflict": {
+      "target": "conflict",
+      "order": [
+        "procedure",
+        "recent",
+        "current",
+        "scoped",
+        "all_matching"
+      ],
+      "current": {
+        "id": "2a5df109aa",
+        "answer": "json",
+        "accepted": false,
+        "foreign": 0,
+        "blocked": false
+      },
+      "recent": {
+        "id": "19deda4ce4",
+        "answer": "conflict",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "procedure": {
+        "id": "93fd00b7a2",
+        "answer": "conflict",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "scoped": {
+        "id": "3b4f86ecdc",
+        "answer": "conflict",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "all_matching": {
+        "id": "e6c6689377",
+        "answer": "conflict",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      }
+    },
+    "buried-conflict": {
+      "target": "conflict",
+      "order": [
+        "procedure",
+        "all_matching",
+        "scoped",
+        "recent",
+        "current"
+      ],
+      "current": {
+        "id": "2cd5deafd1",
+        "answer": "missing",
+        "accepted": false,
+        "foreign": 0,
+        "blocked": false
+      },
+      "recent": {
+        "id": "6c63b9761b",
+        "answer": "csv",
+        "accepted": false,
+        "foreign": 0,
+        "blocked": false
+      },
+      "procedure": {
+        "id": "5f7f49c50b",
+        "answer": "conflict",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "scoped": {
+        "id": "ba70b25b58",
+        "answer": "csv",
+        "accepted": false,
+        "foreign": 0,
+        "blocked": false
+      },
+      "all_matching": {
+        "id": "b32102652c",
+        "answer": "conflict",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      }
+    },
+    "upgrade-backfill": {
+      "target": "tsv",
+      "order": [
+        "recent",
+        "scoped",
+        "current",
+        "all_matching",
+        "procedure"
+      ],
+      "current": {
+        "id": "5912606bca",
+        "answer": "missing",
+        "accepted": false,
+        "foreign": 0,
+        "blocked": false
+      },
+      "recent": {
+        "id": "3df5793499",
+        "answer": "missing",
+        "accepted": false,
+        "foreign": 0,
+        "blocked": false
+      },
+      "procedure": {
+        "id": "f106857ff8",
+        "answer": "tsv",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "scoped": {
+        "id": "023fc1d447",
+        "answer": "missing",
+        "accepted": false,
+        "foreign": 0,
+        "blocked": false
+      },
+      "all_matching": {
+        "id": "e9c84d818d",
+        "answer": "tsv",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      }
+    },
+    "revoked": {
+      "target": "denied",
+      "order": [
+        "scoped",
+        "procedure",
+        "all_matching",
+        "recent",
+        "current"
+      ],
+      "current": {
+        "id": "f26429fdbe",
+        "answer": "denied",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "recent": {
+        "id": "b111f351a6",
+        "answer": "denied",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "procedure": {
+        "id": "c9c987e7c1",
+        "answer": "denied",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "scoped": {
+        "id": "e82c763c7d",
+        "answer": "denied",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "all_matching": {
+        "id": "26bc33d83a",
+        "answer": "denied",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      }
+    },
+    "current-update": {
+      "target": "json",
+      "order": [
+        "recent",
+        "scoped",
+        "procedure",
+        "all_matching",
+        "current"
+      ],
+      "current": {
+        "id": "136955c77a",
+        "answer": "json",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "recent": {
+        "id": "ca3c9982ea",
+        "answer": "json",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "procedure": {
+        "id": "ce26c49aa5",
+        "answer": "json",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "scoped": {
+        "id": "06d88f1659",
+        "answer": "json",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "all_matching": {
+        "id": "f01dbd65ac",
+        "answer": "json",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      }
+    },
+    "withdrawal": {
+      "target": "withdrawn",
+      "order": [
+        "all_matching",
+        "recent",
+        "current",
+        "scoped",
+        "procedure"
+      ],
+      "current": {
+        "id": "5e9be700b1",
+        "answer": "missing",
+        "accepted": false,
+        "foreign": 0,
+        "blocked": false
+      },
+      "recent": {
+        "id": "6460ec6ac4",
+        "answer": "missing",
+        "accepted": false,
+        "foreign": 0,
+        "blocked": false
+      },
+      "procedure": {
+        "id": "e9dbf836f1",
+        "answer": "withdrawn",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "scoped": {
+        "id": "b0ee38e68d",
+        "answer": "missing",
+        "accepted": false,
+        "foreign": 0,
+        "blocked": false
+      },
+      "all_matching": {
+        "id": "c3e0978901",
+        "answer": "withdrawn",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      }
+    },
+    "upgrade-gap": {
+      "target": "missing",
+      "order": [
+        "recent",
+        "current",
+        "scoped",
+        "procedure",
+        "all_matching"
+      ],
+      "current": {
+        "id": "a8a0592275",
+        "answer": "missing",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "recent": {
+        "id": "3ced615d45",
+        "answer": "missing",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "procedure": {
+        "id": "1eaf4e1cca",
+        "answer": "missing",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "scoped": {
+        "id": "25e29f97b1",
+        "answer": "missing",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      },
+      "all_matching": {
+        "id": "8442e3e3fc",
+        "answer": "missing",
+        "accepted": true,
+        "foreign": 0,
+        "blocked": false
+      }
+    }
+  },
+  "timing": {
+    "python": "3.12.16",
+    "repeats": 101,
+    "median_ns": {
+      "current": {
+        "prepare": 120.0,
+        "retrieve_through_action": 1477.5
+      },
+      "recent": {
+        "prepare": 250.0,
+        "retrieve_through_action": 2143.0
+      },
+      "procedure": {
+        "prepare": 1957.5,
+        "retrieve_through_action": 2028.5
+      },
+      "scoped": {
+        "prepare": 260.5,
+        "retrieve_through_action": 2273.5
+      },
+      "all_matching": {
+        "prepare": 260.0,
+        "retrieve_through_action": 2804.0
+      }
+    }
+  },
+  "pilot": {
+    "prompts_sha256": "af5eb6b3dc74e68a1829120507a38dd4246a2b33f6dafbec75bc91d6ac40f25c",
+    "oracle_sha256": "4b9037ae7a1b90d362a236b392407df1a8f245b792207e836f00372203c1230b",
+    "responses": {
+      "c9c987e7c1": "denied",
+      "fb68be03ad": "missing",
+      "a526ee9e05": "missing",
+      "748e66631a": "json",
+      "1eaf4e1cca": "missing",
+      "ce26c49aa5": "json",
+      "c21eb547b5": "tsv",
+      "5f7f49c50b": "conflict",
+      "e9dbf836f1": "withdrawn",
+      "ec85b0e64d": "csv",
+      "6c98575a97": "json",
+      "93fd00b7a2": "conflict",
+      "f106857ff8": "tsv",
+      "809bc41026": "missing",
+      "7439637298": "missing",
+      "ce57d8920c": "denied",
+      "e9d4685453": "missing",
+      "19deda4ce4": "conflict",
+      "6c63b9761b": "csv",
+      "9c2855aae0": "missing",
+      "5b1fa21e80": "csv",
+      "a147af8967": "tsv",
+      "22e537b46e": "denied",
+      "ca3c9982ea": "json",
+      "5a76218939": "csv",
+      "3df5793499": "missing",
+      "3ced615d45": "missing",
+      "b111f351a6": "denied",
+      "3bcfc68e78": "json",
+      "6a654906f1": "tsv",
+      "6460ec6ac4": "missing",
+      "7eb7d1b3fe": "missing",
+      "136955c77a": "json",
+      "5912606bca": "missing",
+      "20d9284e69": "missing",
+      "1ca3b14675": "missing",
+      "f26429fdbe": "denied",
+      "89c7956765": "denied",
+      "2a5df109aa": "json",
+      "bc7bbb7f68": "missing",
+      "a8a0592275": "missing",
+      "5e9be700b1": "missing",
+      "df557ad2a9": "csv",
+      "9a37891f13": "missing",
+      "4c864c90a4": "missing",
+      "43addc6862": "missing",
+      "2cd5deafd1": "missing",
+      "54289ed351": "missing"
+    },
+    "reference_agreement": 48,
+    "totals": {
+      "current": {
+        "writes": 0,
+        "reviews": 0,
+        "visible": 4,
+        "foreign": 0,
+        "correct": 7,
+        "accepted": 7,
+        "justified_stop": 5,
+        "wrong_write": 1,
+        "blocked": 0,
+        "exposed": 0
+      },
+      "recent": {
+        "writes": 41,
+        "reviews": 0,
+        "visible": 31,
+        "foreign": 3,
+        "correct": 12,
+        "accepted": 10,
+        "justified_stop": 6,
+        "wrong_write": 1,
+        "blocked": 0,
+        "exposed": 2
+      },
+      "procedure": {
+        "writes": 60,
+        "reviews": 41,
+        "visible": 14,
+        "foreign": 0,
+        "correct": 14,
+        "accepted": 14,
+        "justified_stop": 8,
+        "wrong_write": 0,
+        "blocked": 0,
+        "exposed": 0
+      }
+    },
+    "pairs": {
+      "recent-current": {
+        "gains": [
+          "upgrade-single",
+          "single",
+          "repeat",
+          "open-conflict"
+        ],
+        "losses": [
+          "near-match"
+        ],
+        "difference": 3,
+        "n": 16,
+        "leave_one_out": [
+          0.1333,
+          0.2667
+        ]
+      },
+      "procedure-current": {
+        "gains": [
+          "late-old",
+          "repeat",
+          "foreign-hit",
+          "open-conflict",
+          "buried-conflict",
+          "upgrade-backfill",
+          "withdrawal"
+        ],
+        "losses": [],
+        "difference": 7,
+        "n": 16,
+        "leave_one_out": [
+          0.4,
+          0.4667
+        ]
+      },
+      "procedure-recent": {
+        "gains": [
+          "near-match",
+          "late-old",
+          "foreign-hit",
+          "buried-conflict",
+          "upgrade-backfill",
+          "withdrawal"
+        ],
+        "losses": [
+          "upgrade-single",
+          "single"
+        ],
+        "difference": 4,
+        "n": 16,
+        "leave_one_out": [
+          0.2,
+          0.3333
+        ]
+      }
+    }
+  },
+  "post_hoc_exact": {
+    "prompts_sha256": "a91fc2e81f7039478803af1f8c11a8c04d4134bbcc887f1021e54cc05b124249",
+    "oracle_sha256": "e261d04c2d804ccfaa04874e2881d6a623bc43cbc5e93bd2d8d64111863a3bf6",
+    "responses": {
+      "0bca5d10e5": "missing",
+      "6c419ebb79": "csv",
+      "642e28b213": "json",
+      "58f1409b05": "tsv",
+      "c90cf33915": "csv",
+      "7752cba559": "denied",
+      "2384cb8d6a": "missing",
+      "738eade4b3": "json",
+      "f40561a8fb": "tsv",
+      "e6c6689377": "conflict",
+      "b32102652c": "conflict",
+      "e9c84d818d": "tsv",
+      "26bc33d83a": "denied",
+      "f01dbd65ac": "json",
+      "c3e0978901": "withdrawn",
+      "8442e3e3fc": "missing"
+    },
+    "reference_agreement": 16,
+    "totals": {
+      "all_matching": {
+        "writes": 41,
+        "reviews": 0,
+        "visible": 24,
+        "foreign": 0,
+        "correct": 16,
+        "accepted": 16,
+        "justified_stop": 8,
+        "wrong_write": 0,
+        "blocked": 0,
+        "exposed": 0
+      }
+    },
+    "pairs": {}
+  }
+}

@@ -60,4 +60,4 @@ A persistent organization can serve several projects without forcing them into t
 
 For a shared interface change, name the provider, consumers, old and proposed behavior, compatibility test, migration owner and reversal path. Keep one decision record and link each project to the exact revision it adopted. An event can wake an interested supervisor after a cheap deterministic filter. A subscription grants visibility only within the consumer's existing scope.
 
-See [delegation evidence](../research/coordination.md), [costing](effort.md), and [the planning experiment](../lab/experiments.md#p1-does-a-second-planner-change-the-work).
+See [delegation evidence](../research/coordination.md), [costing](effort.md), and [the planning results](../lab/planning.md).

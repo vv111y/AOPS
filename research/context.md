@@ -49,4 +49,4 @@ Two results that seem to conflict concern different interventions. [Evaluating A
 
 [AFTER](https://arxiv.org/abs/2606.23127v1) separates local improvement, cross-task, cross-role and cross-model transfer across 382 tasks. Use these as separate release claims. A gain for one role on one toolchain earns a correspondingly narrow recommendation.
 
-For a supervised experiment, see [M1](../lab/experiments.md#m1-memory-under-change).
+The [M1 pilot](../lab/memory.md) shows how a worker can correctly follow a retrieved instruction and still make a wrong write.

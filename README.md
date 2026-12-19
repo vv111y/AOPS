@@ -45,6 +45,10 @@ python3 kb.py --check
 python3 lab/replay.py
 python3 lab/interruptions.py
 python3 lab/effort.py
+python3 lab/routing.py
+python3 lab/planning.py
+python3 lab/memory.py --pilot
+python3 lab/controls.py
 python3 -m unittest discover -s lab -v
 ```
 
@@ -54,6 +58,10 @@ AOPS develops methods, prototypes and evaluations for software, research and ope
 
 The [daily briefing review](updates/daily/README.md) adds 192 findings and research follow-ups from 87 dates. Dated material was recovered for 91 of 95 calendar days beginning 16 September. [Search all subsequent briefings](https://github.com/vv111y/AOPS/tree/main/updates/daily).
 
-The [first evidence collection](evidence/README.md) combines podcast findings with technical follow-ups. Historical coverage is partial. The [lost-response exercise](lab/recovery.md) is a local synthetic result. Of [seven planned studies](lab/experiments.md), two now have local results. The [accounting check](lab/effort.md) catches a missing charge even when a duplicate keeps the row count unchanged. The [interruption trial](lab/interruptions.md) compares recovery with a blind retry against a disposable SQLite service. Live routing and deployment decisions remain open.
+The [first evidence collection](evidence/README.md) combines podcast findings with technical follow-ups. Historical coverage is partial.
+
+All [seven studies](lab/experiments.md) now have local results. Start with the [routing and delegation comparison](lab/routing.md), [two-planner trial](lab/planning.md), [memory under change](lab/memory.md), [advisory monitoring](lab/controls.md) and [verification failures](lab/verification.md). These are bounded trials. Live costs, workload transfer and deployment decisions remain open.
+
+The [accounting check](lab/effort.md) detects a missing charge even when a duplicate keeps the row count unchanged. The [interruption trial](lab/interruptions.md) compares recovery with a blind retry against a disposable SQLite service.
 
 [MIT license](LICENSE) for repository contributions. Linked publications remain subject to their own terms.
