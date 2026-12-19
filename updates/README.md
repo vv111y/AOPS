@@ -37,7 +37,7 @@ Use the original Toronto report date for daily records, the scheduled UTC hour f
 
 Start each entry with `## ID · topic · Title`. Replace ID with the date-based identifier above, incrementing the final number within the file. Choose one topic from `planning`, `delegation`, `context`, `verification`, `operations`, `security`, `economics` or `learning`. Leave one blank line between headings and paragraphs.
 
-For a finding, use four paragraphs beginning with `**Source** — `, `**Finding** — `, `**Limit** — ` and `**Test** — `. Include a Markdown link to public evidence, a date and the location within the source when available. Describe the comparison, uncertainty and a test that could change a decision. See the [harness example](harness/2026-12-18.md).
+For a finding, use four paragraphs beginning with `**Source** — `, `**Finding** — `, `**Limit** — ` and `**Test** — `. Include a Markdown link to public evidence, a date with the year outside the link and the location within the source when available. For undated documentation give an explicit review date. Where an item appears in several streams, link the existing record before adding a new result. Describe the comparison, uncertainty and a test that could change a decision. See the [harness example](harness/2026-12-18.md).
 
 For a contribution, use `**Status** — `, `**Contribution** — ` and `**Evaluation** — `. Use exactly one of Question, Proposal, Requirement, Decision, Correction, Observation or Hypothesis. Record the owner's meaning, including uncertainty and date if known. Editorial tests belong in Evaluation. See the [contributions example](contributions/2026-12-19.md).
 

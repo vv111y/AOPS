@@ -1,9 +1,10 @@
 import argparse
 from collections import Counter
 from datetime import date, datetime
+from ipaddress import ip_address
 from pathlib import Path
 import re
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, unquote, urlsplit
 
 root = Path(__file__).resolve().parent
 folder = root / "evidence"
@@ -69,6 +70,8 @@ def read_update(path, topics):
     prefix, title, fmt = streams[path.parent.name]
     stamp = datetime.strptime(path.stem, fmt)
     if stamp.strftime(fmt) != path.stem: raise ValueError(f"Invalid update date in {path}")
+    if prefix == "H" and stamp.weekday() != 4: raise ValueError(f"Expected a Friday in {path}")
+    if prefix == "D" and stamp.minute: raise ValueError(f"Expected a UTC hour in {path}")
     day = stamp.date().isoformat()
     header, *items = re.split(r"^## ", path.read_text(encoding="utf-8"), flags=re.M)
     if header.strip() != f"# {title} · {day}" or not items: raise ValueError(f"Invalid header or empty update in {path}")
@@ -90,10 +93,16 @@ def read_update(path, topics):
             if values["Status"] not in statuses: raise ValueError(f"Unknown owner status in {key}")
         elif not any(url.startswith("https://") for url in link.findall(values["Source"])):
             raise ValueError(f"Public source needed in {key}")
+        elif not re.search(r"\b(?:19|20)\d{2}\b", link.sub("", values["Source"])):
+            raise ValueError(f"Include the source year outside links in {key}")
         yield (day, key, parts[1], parts[2], title, values.get("Status","Finding"), item), values.get("Contribution") or values["Finding"]
 
-def updates(topics):
-    rows, seen = [], {}
+def normalized(text):
+    return " ".join(text.casefold().split())
+
+def updates(topics, cards=()):
+    rows = []
+    seen = {normalized(record.fullmatch(card[-1].strip()).group(8)):card[1] for card in cards}
     for path in (root / "updates").rglob("*.md"):
         if path.name != "README.md" and (path.parent.parent != root / "updates" or path.parent.name not in streams):
             raise ValueError(f"Unknown stream in {path}")
@@ -101,23 +110,35 @@ def updates(topics):
         for path in sorted((root / "updates" / name).glob("*.md")):
             if path.name == "README.md": continue
             for row, claim in read_update(path, topics):
-                normalized = " ".join(claim.casefold().split())
-                if normalized in seen: raise ValueError(f"Repeated text in {row[1]} and {seen[normalized]}")
-                seen[normalized] = row[1]
+                value = normalized(claim)
+                if value in seen: raise ValueError(f"Repeated text in {row[1]} and {seen[value]}")
+                seen[value] = row[1]
                 rows.append(row)
     return sorted(rows, reverse=True)
+
+def public_link(parts):
+    host = (parts.hostname or "").rstrip(".")
+    if parts.scheme != "https" or not host or parts.username is not None: return False
+    if host == "chatgpt.com" or host.endswith((".chatgpt.com",".internal",".local",".localhost")): return False
+    if any(k.casefold() in {"access_token","api_key","token","signature","x-amz-signature","sig"}
+           for k,v in parse_qsl(parts.query)): return False
+    try:
+        addr = ip_address(host)
+    except ValueError:
+        return "." in host and all(re.fullmatch(r"[A-Za-z0-9-]+",s) for s in host.split("."))
+    return addr.is_global and not addr.is_multicast
 
 def validate():
     pages = {p:p.read_text(encoding="utf-8") for p in root.rglob("*.md") if ".git" not in p.parts}
     external = set()
     for path, body in pages.items():
-        if re.search(r"(?i)chatgpt\.com/(?:c|share|library)/?|/workspace/|libfile[_-]|\b(?:ghp_|github_pat_|sk-proj-)[A-Za-z0-9_]{12,}", body):
+        if re.search(r"(?i)chatgpt\.com/(?:c|share|library)\b|/workspace/|libfile[_-]|\bautomation_[0-9a-f]{32}\b|\b(?:ghp_|github_pat_|sk-proj-)[A-Za-z0-9_]{12,}", unquote(body)):
             raise ValueError(f"Possible private content in {path.name}")
         for target in link.findall(body):
             parts = urlsplit(target)
             if parts.scheme or parts.netloc:
-                if parts.scheme != "https" or not parts.hostname or parts.username or (parts.hostname == "chatgpt.com" or parts.hostname.endswith(".chatgpt.com")):
-                    raise ValueError(f"Review external link in {path.name}: {target}")
+                if not public_link(parts):
+                    raise ValueError(f"Review external link in {path.name}")
                 external.add(target)
                 continue
             dest = (path.parent / parts.path).resolve() if parts.path else path
@@ -139,7 +160,7 @@ def main():
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     cards, labels = collect()
-    recent = updates(labels)
+    recent = updates(labels, cards)
     if args.topic and args.topic not in labels: parser.error("Use one of " + ", ".join(labels))
     if args.build: index.write_text(render(cards,labels),encoding="utf-8")
     if args.check:
@@ -147,6 +168,9 @@ def main():
             raise SystemExit("Index stale. Run python3 kb.py --build")
         validate()
         print(f"{len(cards)} initial findings across {len(labels)} topics, {len(recent)} update entries")
+        for name,(prefix,_,_) in streams.items():
+            days = [r[0] for r in recent if r[1].startswith(prefix)]
+            print(f"{name}: records={len(days)} dates={len(set(days))} latest={max(days,default='none')}")
     if args.terms or args.topic or args.stream or not (args.check or args.build):
         for day, key, topic, title, author, state, item in sorted(cards+recent, reverse=True):
             if args.stream and not key.startswith(streams[args.stream][0]): continue

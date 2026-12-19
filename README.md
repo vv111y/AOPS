@@ -6,7 +6,7 @@ A research and engineering knowledge base for deciding **what to delegate, how t
 
 ## Follow the work
 
-[Daily briefing](updates/daily/README.md) · [Podcast findings](https://github.com/vv111y/AOPS/tree/main/updates/podcasts) · [Harness briefings](https://github.com/vv111y/AOPS/tree/main/updates/harness) · [Owner contributions](https://github.com/vv111y/AOPS/tree/main/updates/contributions)
+[Daily briefing](updates/daily/README.md) · [Podcast findings](https://github.com/vv111y/AOPS/tree/main/updates/podcasts) · [Harness briefings](updates/harness/README.md) · [Owner contributions](https://github.com/vv111y/AOPS/tree/main/updates/contributions)
 
 New material appears in dated files. Search includes those entries and the original 144 findings. A proposal remains separate from both research evidence and an adopted operating decision.
 
@@ -43,6 +43,8 @@ python3 kb.py --stream harness --full
 python3 kb.py --full P134
 python3 kb.py --check
 python3 lab/replay.py
+python3 lab/interruptions.py
+python3 lab/effort.py
 python3 -m unittest discover -s lab -v
 ```
 
@@ -52,6 +54,6 @@ AOPS develops methods, prototypes and evaluations for software, research and ope
 
 The [daily briefing review](updates/daily/README.md) adds 192 findings and research follow-ups from 87 dates. Dated material was recovered for 91 of 95 calendar days beginning 16 September. [Search all subsequent briefings](https://github.com/vv111y/AOPS/tree/main/updates/daily).
 
-The [first evidence collection](evidence/README.md) combines podcast findings with technical follow-ups. Historical coverage is partial. The [lost-response exercise](lab/recovery.md) is a local synthetic result. The [six comparative trials](lab/experiments.md) remain proposals. Start with effort accounting and recovery because later comparisons depend on trustworthy costs and outcomes.
+The [first evidence collection](evidence/README.md) combines podcast findings with technical follow-ups. Historical coverage is partial. The [lost-response exercise](lab/recovery.md) is a local synthetic result. Of [seven planned studies](lab/experiments.md), two now have local results. The [accounting check](lab/effort.md) catches a missing charge even when a duplicate keeps the row count unchanged. The [interruption trial](lab/interruptions.md) compares recovery with a blind retry against a disposable SQLite service. Live routing and deployment decisions remain open.
 
 [MIT license](LICENSE) for repository contributions. Linked publications remain subject to their own terms.
