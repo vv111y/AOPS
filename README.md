@@ -1,0 +1,46 @@
+# AOPS · Agent Operations
+
+A research and engineering knowledge base for deciding **what to delegate, how to verify the result and when more automation is worth its cost**.
+
+[Browse the evidence](evidence/README.md) · [Choose an experiment](lab/experiments.md) · [Check source quality and coverage](METHOD.md) · [Contribute](AGENTS.md)
+
+## Start with a problem
+
+| What is happening? | Operating guide | Evidence to challenge the decision |
+| --- | --- | --- |
+| Workers keep finding small tasks while the goal slips | [Plan a finite queue and define who can change it](practice/supervision.md) | [Organizational design](research/organization.md) · [Planning cases](evidence/planning.md) |
+| More agents produce more changes and a longer review queue | [Choose a team size and handoff](research/coordination.md) | [Delegation cases](evidence/delegation.md) · [CI backlog](evidence/operations.md#p143) |
+| A cheaper model creates more retries or human work | [Measure total effort per accepted result](practice/effort.md) | [Routing and cost cases](evidence/economics.md) · [Harness comparisons](research/harness.md) |
+| A long job loses its state after a timeout | [Reconcile the external effect](practice/recovery.md) | [Run the eight-case example](lab/recovery.md) · [Operations cases](evidence/operations.md) |
+| A benchmark improves but delivered work does not | [Test the checker and the workflow](research/evaluation.md) | [Verification cases](evidence/verification.md) |
+| Agents repeat mistakes or follow stale instructions | [Design context, memory and reusable skills](research/context.md) | [Memory cases](evidence/context.md) · [Learning cases](evidence/learning.md) |
+| An agent can act on instructions found in external data | [Separate authorization, monitoring and recovery](research/authority.md) | [Security cases](evidence/security.md) |
+
+## Three starting decisions
+
+**1. Measure the bottleneck before adding workers.** [A controlled delegation comparison](evidence/delegation.md#p086) found higher cost with no detectable success gain in its setting. [Large-team experiments](research/harness.md#decide-when-to-expand-the-team) found faster progress on different tasks. Test a capable solo agent against independent attempts and coordinated workers under equal total allowances. Include the time until someone can use the result.
+
+**2. Give planning and verification different jobs.** [A café operator](evidence/operations.md#p117) could respond to individual problems while missing a strategic one. [Reviewers in a software project](evidence/planning.md#p120) expanded scope as they inspected the work. Freeze the current acceptance criteria and give a separate planning review authority to reconsider priorities.
+
+**3. Check outcomes beyond the passing test.** In [one API migration](evidence/verification.md#p134), a high test pass rate coexisted with poor agreement on real inputs. For a research workflow, the equivalent failure is a well-cited answer whose sources do not support the conclusion. Add an independent comparison against the intended use.
+
+## Use it locally
+
+Python 3.10+ and the standard library are sufficient. The catalogue is readable directly on GitHub.
+
+```sh
+python3 kb.py "review" "cost"
+python3 kb.py --topic delegation
+python3 kb.py --full P134
+python3 kb.py --check
+python3 lab/replay.py
+python3 -m unittest discover -s lab -v
+```
+
+## Project status · 19 December 2026
+
+AOPS develops methods, prototypes and evaluations for software, research and operational workflows. A coordinating team decides which version to adopt. Shared data services own collection and provenance. Each application owns its goals, domain judgments and production authority.
+
+The [first evidence collection](evidence/README.md) combines podcast findings with technical follow-ups. Historical coverage is partial. The [lost-response exercise](lab/recovery.md) is a local synthetic result. The [six comparative trials](lab/experiments.md) remain proposals. Start with effort accounting and recovery because later comparisons depend on trustworthy costs and outcomes.
+
+[MIT license](LICENSE) for repository contributions. Linked publications remain subject to their own terms.
