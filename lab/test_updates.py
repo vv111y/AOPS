@@ -1,0 +1,78 @@
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import kb
+
+class UpdateTests(unittest.TestCase):
+    def setUp(self):
+        work = tempfile.TemporaryDirectory()
+        self.addCleanup(work.cleanup)
+        self.root = Path(work.name)
+        use = patch.object(kb, "root", self.root)
+        use.start()
+        self.addCleanup(use.stop)
+        self.path = self.root / "updates" / "harness" / "2026-12-18.md"
+        self.path.parent.mkdir(parents=True)
+        self.text = """# Harness briefing · 2026-12-18
+
+## H20261218-01 · operations · Test a job
+
+**Source** — [Engineering report](https://example.org/report)
+
+**Finding** — One run completed.
+
+**Limit** — Synthetic data.
+
+**Test** — Repeat with interruptions.
+"""
+        self.path.write_text(self.text, encoding="utf-8")
+
+    def test_discover_without_regenerating_catalogue(self):
+        rows = kb.updates({"operations"})
+        self.assertEqual([(r[1],r[2]) for r in rows], [("H20261218-01","operations")])
+        kb.validate()
+
+    def test_wrong_date_topic_id_or_missing_evidence(self):
+        for old, new in [("2026-12-18","2026-12-17"),("operations","other"),("-01 ·","-02 ·"),
+                         ("[Engineering report](https://example.org/report)","Unattributed"),
+                         ("**Limit**","**Unknown**")]:
+            with self.subTest(old=old):
+                self.path.write_text(self.text.replace(old,new),encoding="utf-8")
+                with self.assertRaises(ValueError): kb.updates({"operations"})
+
+    def test_exact_replay_in_another_stream(self):
+        p = self.root / "updates" / "podcasts" / "2026-12-18-0900.md"
+        p.parent.mkdir()
+        p.write_text(self.text.replace("H20261218","D202612180900").replace("Harness briefing","Podcast findings"), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError,"Repeated text"): kb.updates({"operations"})
+
+    def test_private_links_are_rejected(self):
+        for value in ["https://chatgpt.com/c/example","https://reader@example.org/private"]:
+            self.path.write_text(self.text.replace("https://example.org/report",value), encoding="utf-8")
+            with self.assertRaises(ValueError): kb.validate()
+
+    def test_contribution_keeps_status(self):
+        p = self.root / "updates" / "contributions" / self.path.name
+        p.parent.mkdir()
+        body = """# Owner contributions · 2026-12-18
+
+## C20261218-01 · operations · Try a different queue
+
+**Status** — Proposal
+
+**Contribution** — Try two queues.
+
+**Evaluation** — Compare the wait.
+"""
+        p.write_text(body,encoding="utf-8")
+        self.assertIn("Proposal", [r[5] for r in kb.updates({"operations"})])
+        p.write_text(body.replace("Proposal","Proven"),encoding="utf-8")
+        with self.assertRaisesRegex(ValueError,"status"): kb.updates({"operations"})
+
+    def test_unrecognized_stream_is_visible(self):
+        self.path.rename(self.root / "updates" / self.path.name)
+        with self.assertRaisesRegex(ValueError,"Unknown stream"): kb.updates({"operations"})

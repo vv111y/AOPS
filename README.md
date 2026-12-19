@@ -2,7 +2,13 @@
 
 A research and engineering knowledge base for deciding **what to delegate, how to verify the result and when more automation is worth its cost**.
 
-[Browse the evidence](evidence/README.md) · [Choose an experiment](lab/experiments.md) · [Check source quality and coverage](METHOD.md) · [Contribute](AGENTS.md)
+[Ongoing updates](updates/README.md) · [Founding catalogue](evidence/README.md) · [Choose an experiment](lab/experiments.md) · [Check source quality and coverage](METHOD.md) · [Contribute](AGENTS.md)
+
+## Follow the work
+
+[Podcast findings](https://github.com/vv111y/AOPS/tree/main/updates/podcasts) · [Harness briefings](https://github.com/vv111y/AOPS/tree/main/updates/harness) · [Owner contributions](https://github.com/vv111y/AOPS/tree/main/updates/contributions)
+
+New material appears in dated files. Search includes those entries and the original 144 findings. A proposal remains separate from both research evidence and an adopted operating decision.
 
 ## Start with a problem
 
@@ -31,6 +37,8 @@ Python 3.10+ and the standard library are sufficient. The catalogue is readable 
 ```sh
 python3 kb.py "review" "cost"
 python3 kb.py --topic delegation
+python3 kb.py --stream contributions
+python3 kb.py --stream harness --full
 python3 kb.py --full P134
 python3 kb.py --check
 python3 lab/replay.py

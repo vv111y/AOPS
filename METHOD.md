@@ -37,6 +37,8 @@ A source check does not certify every figure independently or imply full audio a
 
 ## Maintain the record
 
-The eight topic pages are canonical. Use the next unused P number once, even when backfilling an older source. Copy one existing section, preserving its field ordering and single-paragraph claim, limit and test. Include a stable public URL and a segment or section locator where available. For a correction, preserve the ID and explain the changed evidence. For a distinct later result, add a new record and link both.
+The eight topic pages are canonical for the founding catalogue. Ongoing [dated updates](updates/README.md) are canonical in their own streams. Use the source-specific date and ID rules there for new material. These additions are indexed at search time. A subsequent correction links its predecessor. Record owner ideas separately from external evidence.
+
+For edits or historical additions to the founding catalogue only, follow these rules. Use the next unused P number once, even when backfilling an older source. Copy one existing section, preserving its field ordering and single-paragraph claim, limit and test. Include a stable public URL and a segment or section locator where available. For a correction, preserve the ID and explain the changed evidence. For a distinct later result, add a new record and link both.
 
 Run `python3 kb.py --build --check` after editing and review the generated index. The checker validates the record format, date syntax, duplicate identifiers, identical claim–source pairs, catalogue freshness, public link syntax and relative links. It cannot verify factual accuracy, external availability, semantic duplicates or privacy. Review those separately before publication.

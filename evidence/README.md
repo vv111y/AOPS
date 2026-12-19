@@ -1,4 +1,6 @@
-# Podcast findings and research follow-ups
+# Founding catalogue · podcast findings and research follow-ups
+
+**[Ongoing updates and owner contributions](../updates/README.md)** join this collection in the search tool. The table below covers the initial review.
 
 144 distinct claims and test ideas. Several may come from one conversation. Disputed detail 1 · Source checked 143.
 

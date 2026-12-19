@@ -4,6 +4,8 @@ Read [README.md](README.md), [METHOD.md](METHOD.md), the relevant topic and curr
 
 Use only public references and synthetic examples. Keep raw transcripts, personal context, private system details, internal URLs and credentials out of commits, issues and pull requests. AOPS makes research recommendations. Changes to another project or a live system need that project's authority.
 
-Edit the topic pages under `evidence/` and regenerate their index with `python3 kb.py --build`. Preserve IDs. Compare new claims with existing ones by meaning and source. Label reported outcomes, limitations, proposals and local results separately.
+For recurring findings and owner contributions, follow the [dated update format](updates/README.md). Add a self-contained file under the assigned stream. Search discovers it directly. Public-safe paraphrases of explicit owner contributions are permitted. Do not publish private context or convert inferred preferences into instructions.
 
-From the root, run `python3 kb.py --check`, `python3 -m unittest discover -s lab -v` and the relevant reproduction commands. Inspect rendered links, evidence attribution and the proposed diff. Report the result, limitations and unresolved decision. Stop at the agreed boundary.
+For changes to the founding catalogue, edit the topic pages under `evidence/` and regenerate their index with `python3 kb.py --build`. Preserve IDs. Compare new claims with existing ones by meaning and source. Label reported outcomes, limitations, proposals and local results separately.
+
+For a writer with only repository access, check the dated file against the format and existing entries and verify its saved contents. In a working tree, run `python3 kb.py --check`, `python3 -m unittest discover -s lab -v` and the relevant reproduction commands. Inspect rendered links, evidence attribution and the proposed diff. Report the result, limitations and unresolved decision. Stop at the agreed boundary.
