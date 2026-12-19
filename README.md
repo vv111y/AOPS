@@ -6,7 +6,7 @@ A research and engineering knowledge base for deciding **what to delegate, how t
 
 ## Follow the work
 
-[Podcast findings](https://github.com/vv111y/AOPS/tree/main/updates/podcasts) · [Harness briefings](https://github.com/vv111y/AOPS/tree/main/updates/harness) · [Owner contributions](https://github.com/vv111y/AOPS/tree/main/updates/contributions)
+[Daily briefing](updates/daily/README.md) · [Podcast findings](https://github.com/vv111y/AOPS/tree/main/updates/podcasts) · [Harness briefings](https://github.com/vv111y/AOPS/tree/main/updates/harness) · [Owner contributions](https://github.com/vv111y/AOPS/tree/main/updates/contributions)
 
 New material appears in dated files. Search includes those entries and the original 144 findings. A proposal remains separate from both research evidence and an adopted operating decision.
 
@@ -37,6 +37,7 @@ Python 3.10+ and the standard library are sufficient. The catalogue is readable 
 ```sh
 python3 kb.py "review" "cost"
 python3 kb.py --topic delegation
+python3 kb.py --stream daily --topic learning
 python3 kb.py --stream contributions
 python3 kb.py --stream harness --full
 python3 kb.py --full P134
@@ -48,6 +49,8 @@ python3 -m unittest discover -s lab -v
 ## Project status · 19 December 2026
 
 AOPS develops methods, prototypes and evaluations for software, research and operational workflows. A coordinating team decides which version to adopt. Shared data services own collection and provenance. Each application owns its goals, domain judgments and production authority.
+
+The [daily briefing review](updates/daily/README.md) adds 192 findings and research follow-ups from 87 dates. Dated material was recovered for 91 of 95 calendar days beginning 16 September. [Search all subsequent briefings](https://github.com/vv111y/AOPS/tree/main/updates/daily).
 
 The [first evidence collection](evidence/README.md) combines podcast findings with technical follow-ups. Historical coverage is partial. The [lost-response exercise](lab/recovery.md) is a local synthetic result. The [six comparative trials](lab/experiments.md) remain proposals. Start with effort accounting and recovery because later comparisons depend on trustworthy costs and outcomes.
 

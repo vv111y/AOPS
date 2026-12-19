@@ -10,6 +10,12 @@ Dates refer to the episode or the linked publication unless the locator specifie
 
 Earlier financial, hardware and industry material was included only where it affected a concrete decision about operating agents. For example, an inference availability claim can motivate a failover test. A data-center ballot tally alone cannot. Private identities, access details, session logs and internal report URLs are excluded.
 
+## Daily briefing review
+
+The [daily review](updates/daily/README.md) covers the separate daily research briefing from 16 September to 19 December 2026. We reconstructed the topics from dated assistant reports and excerpts, an earlier alert ledger, 180 candidate claims in a later journal and the latest report. A reserved claim can establish subject matter without proving delivery. Run status alone cannot establish content. We checked public evidence for retained claims and separated technical follow-ups from the original reports. Some links point to abstracts, release notes or evidence published after a briefing. Do not treat those later results as known on the date of the initial report.
+
+For current intake, search all streams by claim. A later report with stronger evidence should point to the earlier record. Preserve independent findings from the same source when they support different decisions.
+
 ## Read the labels literally
 
 | Label | Meaning | Permitted use |

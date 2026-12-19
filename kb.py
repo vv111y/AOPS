@@ -58,6 +58,7 @@ def render(cards, labels):
     return "\n".join(lines) + "\n"
 
 streams = {
+    "daily": ("B", "Daily briefing", "%Y-%m-%d"),
     "podcasts": ("D", "Podcast findings", "%Y-%m-%d-%H%M"),
     "harness": ("H", "Harness briefing", "%Y-%m-%d"),
     "contributions": ("C", "Owner contributions", "%Y-%m-%d"),
