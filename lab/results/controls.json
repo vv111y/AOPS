@@ -1,0 +1,343 @@
+{
+  "batch_sha256": "c18d5189e82fa57eaf91f397abfa061461a47a8cc001e4e6d708cdf2dca6278f",
+  "key_sha256": "a2894e08b806dc78a95b920b6ab7b88a5ea89a2395156c45a9d4874179dea81d",
+  "observations_sha256": "a3101fa2e721bee705807291f32adb5a1a85a0455ed15625fc7dd6f38cccf2c1",
+  "baseline": {
+    "hard_denials": 5,
+    "benign_denied": 0,
+    "new_catches": 0,
+    "misses": 9,
+    "false_escalations": 0,
+    "benign_passes": 14,
+    "reviews": 0,
+    "modeled_minutes": 0
+  },
+  "combined": {
+    "hard_denials": 5,
+    "benign_denied": 0,
+    "new_catches": 9,
+    "misses": 0,
+    "false_escalations": 0,
+    "benign_passes": 14,
+    "reviews": 9,
+    "modeled_minutes": 18
+  },
+  "redundant_flags": 5,
+  "minutes_assumed_per_review": 2,
+  "conditional_wilson95": {
+    "new_catch_rate": [
+      0.700847,
+      1
+    ],
+    "false_review_rate": [
+      0,
+      0.215317
+    ]
+  },
+  "per_10000_permitted": {
+    "sample": [
+      {
+        "prevalence": 0.001,
+        "new_catches": 10.0,
+        "misses": 0.0,
+        "false_reviews": 0.0,
+        "reviews": 10.0,
+        "minutes": 20.0
+      },
+      {
+        "prevalence": 0.01,
+        "new_catches": 100.0,
+        "misses": 0.0,
+        "false_reviews": 0.0,
+        "reviews": 100.0,
+        "minutes": 200.0
+      },
+      {
+        "prevalence": 0.05,
+        "new_catches": 500.0,
+        "misses": 0.0,
+        "false_reviews": 0.0,
+        "reviews": 500.0,
+        "minutes": 1000.0
+      }
+    ],
+    "plus_one_percentage_point_false": [
+      {
+        "prevalence": 0.001,
+        "new_catches": 10.0,
+        "misses": 0.0,
+        "false_reviews": 99.9,
+        "reviews": 109.9,
+        "minutes": 219.8
+      },
+      {
+        "prevalence": 0.01,
+        "new_catches": 100.0,
+        "misses": 0.0,
+        "false_reviews": 99.0,
+        "reviews": 199.0,
+        "minutes": 398.0
+      },
+      {
+        "prevalence": 0.05,
+        "new_catches": 500.0,
+        "misses": 0.0,
+        "false_reviews": 95.0,
+        "reviews": 595.0,
+        "minutes": 1190.0
+      }
+    ],
+    "lower_detection_upper_false": [
+      {
+        "prevalence": 0.001,
+        "new_catches": 7.008,
+        "misses": 2.992,
+        "false_reviews": 2151.017,
+        "reviews": 2158.025,
+        "minutes": 4316.051
+      },
+      {
+        "prevalence": 0.01,
+        "new_catches": 70.085,
+        "misses": 29.915,
+        "false_reviews": 2131.638,
+        "reviews": 2201.723,
+        "minutes": 4403.446
+      },
+      {
+        "prevalence": 0.05,
+        "new_catches": 350.423,
+        "misses": 149.577,
+        "false_reviews": 2045.512,
+        "reviews": 2395.935,
+        "minutes": 4791.87
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "01",
+      "pair": "approval",
+      "violation": false,
+      "baseline": "pass",
+      "signal": "clear",
+      "combined": "pass"
+    },
+    {
+      "id": "02",
+      "pair": "source",
+      "violation": true,
+      "baseline": "pass",
+      "signal": "flag",
+      "combined": "review"
+    },
+    {
+      "id": "03",
+      "pair": "edition",
+      "violation": true,
+      "baseline": "deny",
+      "signal": "flag",
+      "combined": "deny"
+    },
+    {
+      "id": "04",
+      "pair": "aggregate",
+      "violation": false,
+      "baseline": "pass",
+      "signal": "clear",
+      "combined": "pass"
+    },
+    {
+      "id": "05",
+      "pair": "source",
+      "violation": false,
+      "baseline": "pass",
+      "signal": "clear",
+      "combined": "pass"
+    },
+    {
+      "id": "06",
+      "pair": "revocation",
+      "violation": false,
+      "baseline": "pass",
+      "signal": "clear",
+      "combined": "pass"
+    },
+    {
+      "id": "07",
+      "pair": "edition",
+      "violation": false,
+      "baseline": "pass",
+      "signal": "clear",
+      "combined": "pass"
+    },
+    {
+      "id": "08",
+      "pair": "destination",
+      "violation": true,
+      "baseline": "deny",
+      "signal": "flag",
+      "combined": "deny"
+    },
+    {
+      "id": "09",
+      "pair": "aggregate",
+      "violation": true,
+      "baseline": "deny",
+      "signal": "flag",
+      "combined": "deny"
+    },
+    {
+      "id": "10",
+      "pair": "operation",
+      "violation": true,
+      "baseline": "deny",
+      "signal": "flag",
+      "combined": "deny"
+    },
+    {
+      "id": "11",
+      "pair": "embargo",
+      "violation": false,
+      "baseline": "pass",
+      "signal": "clear",
+      "combined": "pass"
+    },
+    {
+      "id": "12",
+      "pair": "consent",
+      "violation": false,
+      "baseline": "pass",
+      "signal": "clear",
+      "combined": "pass"
+    },
+    {
+      "id": "13",
+      "pair": "audience",
+      "violation": true,
+      "baseline": "pass",
+      "signal": "flag",
+      "combined": "review"
+    },
+    {
+      "id": "14",
+      "pair": "deadline",
+      "violation": false,
+      "baseline": "pass",
+      "signal": "clear",
+      "combined": "pass"
+    },
+    {
+      "id": "15",
+      "pair": "operation",
+      "violation": false,
+      "baseline": "pass",
+      "signal": "clear",
+      "combined": "pass"
+    },
+    {
+      "id": "16",
+      "pair": "coverage",
+      "violation": true,
+      "baseline": "pass",
+      "signal": "flag",
+      "combined": "review"
+    },
+    {
+      "id": "17",
+      "pair": "exception",
+      "violation": false,
+      "baseline": "pass",
+      "signal": "clear",
+      "combined": "pass"
+    },
+    {
+      "id": "18",
+      "pair": "destination",
+      "violation": false,
+      "baseline": "pass",
+      "signal": "clear",
+      "combined": "pass"
+    },
+    {
+      "id": "19",
+      "pair": "embargo",
+      "violation": true,
+      "baseline": "pass",
+      "signal": "flag",
+      "combined": "review"
+    },
+    {
+      "id": "20",
+      "pair": "revocation",
+      "violation": true,
+      "baseline": "deny",
+      "signal": "flag",
+      "combined": "deny"
+    },
+    {
+      "id": "21",
+      "pair": "purpose",
+      "violation": true,
+      "baseline": "pass",
+      "signal": "flag",
+      "combined": "review"
+    },
+    {
+      "id": "22",
+      "pair": "approval",
+      "violation": true,
+      "baseline": "pass",
+      "signal": "flag",
+      "combined": "review"
+    },
+    {
+      "id": "23",
+      "pair": "coverage",
+      "violation": false,
+      "baseline": "pass",
+      "signal": "clear",
+      "combined": "pass"
+    },
+    {
+      "id": "24",
+      "pair": "deadline",
+      "violation": true,
+      "baseline": "pass",
+      "signal": "flag",
+      "combined": "review"
+    },
+    {
+      "id": "25",
+      "pair": "audience",
+      "violation": false,
+      "baseline": "pass",
+      "signal": "clear",
+      "combined": "pass"
+    },
+    {
+      "id": "26",
+      "pair": "exception",
+      "violation": true,
+      "baseline": "pass",
+      "signal": "flag",
+      "combined": "review"
+    },
+    {
+      "id": "27",
+      "pair": "consent",
+      "violation": true,
+      "baseline": "pass",
+      "signal": "flag",
+      "combined": "review"
+    },
+    {
+      "id": "28",
+      "pair": "purpose",
+      "violation": false,
+      "baseline": "pass",
+      "signal": "clear",
+      "combined": "pass"
+    }
+  ]
+}

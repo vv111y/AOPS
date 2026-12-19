@@ -34,6 +34,8 @@ Across 260 configurations, six benchmarks and three model families, the centrali
 
 On SWE-bench Pro with Qwen3.5-397B-A17B, a single SWE-Agent attempt resolved 43.2% of issues. At roughly five times that compute, basic delegation resolved 39.9%, structured handoffs 47.2%, and five independent attempts ranked by a verifier 49.6%. The verifier lacked access to hidden tests. The paper reports no dispersion for best-of-five in Table 4. The 2.4-point gap alone cannot establish a reliable winner.
 
+The [AOPS pilot](../lab/routing.md) counted repeated evidence and tested what happened when two workers had too little room to report their findings.
+
 **Test two decisions separately.** Compare handoff checks against basic delegation to improve an existing team. Compare the resulting team against independent attempts to decide whether to use a team at all.
 
 ### 3. Spend worker time where uncertainty is highest

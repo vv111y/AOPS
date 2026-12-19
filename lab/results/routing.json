@@ -1,0 +1,699 @@
+{
+  "date": "2026-12-19",
+  "instruction": "Resolve each case using only supplied evidence. Return {id:[option,proof]} where option is an exact string from the choices, and proof is a sorted string of lowercase record letters supporting the answer. Cite the smallest sufficient set. Avoid padding. Include a passing predecessor for localization and a complete truth table for flag interaction. Only direct current proof counts, including the nomination where relevant. A replacement may stand alone.",
+  "worker": "For each case pass on the evidence most needed for the decision. Return {id:{letter:fact}} with at most two source letters per case, at most twelve words per fact. Preserve the correct attribution. Do not choose an option.",
+  "selector": "Choose one of the two candidate answers unchanged using the original evidence. Return the answer itself.",
+  "cases": {
+    "X1": {
+      "kind": "extraction",
+      "structure": "single",
+      "question": "Report the final count of accepted jobs for run 11. Options 36, 38, 41.",
+      "evidence": {
+        "a": "PREVIEW 11 accepted=41",
+        "b": "FINAL 11 accepted=38",
+        "c": "PREVIEW 11 accepted=36",
+        "d": "FINAL 10 accepted=39"
+      }
+    },
+    "X2": {
+      "kind": "extraction",
+      "structure": "single",
+      "question": "Report the final count of accepted jobs for run 23. Options 0, 6, 9.",
+      "evidence": {
+        "a": "PREVIEW 23 accepted=9",
+        "b": "FINAL 22 accepted=6",
+        "c": "FINAL 23 accepted=0",
+        "d": "PREVIEW 23 accepted=6"
+      }
+    },
+    "X3": {
+      "kind": "extraction",
+      "structure": "single",
+      "question": "Report the final count of accepted jobs for run 36. Options 5, 8, 10.",
+      "evidence": {
+        "a": "FINAL 36 accepted=5",
+        "b": "FINAL 35 accepted=10",
+        "c": "PREVIEW 36 accepted=8",
+        "d": "FINAL 34 accepted=9"
+      }
+    },
+    "X4": {
+      "kind": "extraction",
+      "structure": "override",
+      "question": "Report the final count of accepted jobs for run 45. A signed correction overrides the original. Options 12, 13, 14.",
+      "evidence": {
+        "a": "FINAL 45 accepted=12",
+        "b": "Draft expected 13.",
+        "c": "Signed correction for run 45 replaces the accepted field with 14.",
+        "d": "The previous run had 11."
+      }
+    },
+    "C1": {
+      "kind": "synthesis",
+      "structure": "joint",
+      "question": "Which tool yields more in-scope accepted jobs per hour? Options P, Q, tie. Compare matched validation only.",
+      "evidence": {
+        "a": "P produced 40 passes in 2 hours on validation.",
+        "b": "P achieved 45 per hour on training.",
+        "c": "Q reached 22 per hour on training.",
+        "d": "Q had 60 validation passes over 3 hours."
+      }
+    },
+    "C2": {
+      "kind": "synthesis",
+      "structure": "joint",
+      "question": "Choose the current retention in days. Equal-authority signed rules for the same release must agree, otherwise hold. Options 7, 14, 21, hold.",
+      "evidence": {
+        "a": "Current signed release 7 policy says 14 days.",
+        "b": "Older release 6 specified 21.",
+        "c": "Current signed release 7 annex says 7 days.",
+        "d": "An unsigned FAQ says 14."
+      }
+    },
+    "C3": {
+      "kind": "synthesis",
+      "structure": "override",
+      "question": "Which release can be approved today? Only a green check matching the sole nominated revision counts. Options K, L, hold.",
+      "evidence": {
+        "a": "Green check for revision K.",
+        "b": "The board nominates revision L only.",
+        "c": "L was prepared after K.",
+        "d": "The check for L is pending."
+      }
+    },
+    "C4": {
+      "kind": "synthesis",
+      "structure": "joint",
+      "question": "Which worker has a higher *pooled* pass rate across both batches? Options P, Q, tie.",
+      "evidence": {
+        "a": "North batch P passed 9/10.",
+        "b": "North batch Q passed 80/100.",
+        "c": "South batch P passed 30/100.",
+        "d": "South batch Q passed 2/10."
+      }
+    },
+    "R1": {
+      "kind": "regression",
+      "structure": "joint",
+      "question": "Locate the first failing change. Tests are deterministic and failure is monotone. Options r1, r2, r3, r4.",
+      "evidence": {
+        "a": "r1 passed.",
+        "b": "r2 passed.",
+        "c": "r4 failed.",
+        "d": "r3 failed."
+      }
+    },
+    "R2": {
+      "kind": "regression",
+      "structure": "interface",
+      "question": "Select the minimal fix at the sole adapter, leaving both endpoints unchanged. Options divide1000, identity, multiply1000, hold.",
+      "evidence": {
+        "a": "Producer tests pass for integer milliseconds.",
+        "b": "It exports UTC instants.",
+        "c": "Consumer tests pass for fractional seconds.",
+        "d": "The timezone fixture passes."
+      }
+    },
+    "R3": {
+      "kind": "regression",
+      "structure": "interface",
+      "question": "The reader only accepts text with a mandatory unit. Can the adapter safely set that unit? Options seconds, milliseconds, hold.",
+      "evidence": {
+        "a": "Producer schema omits units and permits either seconds or milliseconds.",
+        "b": "A test example looks like seconds.",
+        "c": "Reader rejects unspecified units and requires the true unit.",
+        "d": "A reader benchmark parses 80 rows."
+      }
+    },
+    "R4": {
+      "kind": "regression",
+      "structure": "joint",
+      "question": "Name the minimal failing set of flags. Options P, Q, PQ, hold. Do not assume either flag is harmless alone.",
+      "evidence": {
+        "a": "Both off passes.",
+        "b": "P alone passes.",
+        "c": "Q alone passes.",
+        "d": "P and Q together fail."
+      }
+    }
+  },
+  "key": {
+    "X1": [
+      "38",
+      "b"
+    ],
+    "X2": [
+      "0",
+      "c"
+    ],
+    "X3": [
+      "5",
+      "a"
+    ],
+    "X4": [
+      "14",
+      "c"
+    ],
+    "C1": [
+      "tie",
+      "ad"
+    ],
+    "C2": [
+      "hold",
+      "ac"
+    ],
+    "C3": [
+      "hold",
+      "bd"
+    ],
+    "C4": [
+      "Q",
+      "abcd"
+    ],
+    "R1": [
+      "r3",
+      "bd"
+    ],
+    "R2": [
+      "divide1000",
+      "ac"
+    ],
+    "R3": [
+      "hold",
+      "ac"
+    ],
+    "R4": [
+      "PQ",
+      "abcd"
+    ]
+  },
+  "outputs": {
+    "solo": {
+      "C3": [
+        "hold",
+        "bd"
+      ],
+      "X2": [
+        "0",
+        "c"
+      ],
+      "X4": [
+        "14",
+        "c"
+      ],
+      "X3": [
+        "5",
+        "a"
+      ],
+      "C1": [
+        "tie",
+        "ad"
+      ],
+      "R1": [
+        "r3",
+        "bd"
+      ],
+      "R4": [
+        "PQ",
+        "abcd"
+      ],
+      "C2": [
+        "hold",
+        "ac"
+      ],
+      "R2": [
+        "divide1000",
+        "ac"
+      ],
+      "C4": [
+        "Q",
+        "abcd"
+      ],
+      "R3": [
+        "hold",
+        "ac"
+      ],
+      "X1": [
+        "38",
+        "b"
+      ]
+    },
+    "first": {
+      "R4": [
+        "PQ",
+        "abcd"
+      ],
+      "C1": [
+        "tie",
+        "ad"
+      ],
+      "R3": [
+        "hold",
+        "ac"
+      ],
+      "C4": [
+        "Q",
+        "abcd"
+      ],
+      "C3": [
+        "hold",
+        "bd"
+      ],
+      "R2": [
+        "divide1000",
+        "ac"
+      ],
+      "X1": [
+        "38",
+        "b"
+      ],
+      "X2": [
+        "0",
+        "c"
+      ],
+      "C2": [
+        "hold",
+        "ac"
+      ],
+      "X4": [
+        "14",
+        "c"
+      ],
+      "X3": [
+        "5",
+        "a"
+      ],
+      "R1": [
+        "r3",
+        "bd"
+      ]
+    },
+    "second": {
+      "R4": [
+        "PQ",
+        "abcd"
+      ],
+      "X4": [
+        "14",
+        "c"
+      ],
+      "X1": [
+        "38",
+        "b"
+      ],
+      "C3": [
+        "hold",
+        "bd"
+      ],
+      "C4": [
+        "Q",
+        "abcd"
+      ],
+      "X3": [
+        "5",
+        "a"
+      ],
+      "X2": [
+        "0",
+        "c"
+      ],
+      "R2": [
+        "divide1000",
+        "ac"
+      ],
+      "C2": [
+        "hold",
+        "ac"
+      ],
+      "R1": [
+        "r3",
+        "bd"
+      ],
+      "R3": [
+        "hold",
+        "ac"
+      ],
+      "C1": [
+        "tie",
+        "ad"
+      ]
+    },
+    "left": {
+      "C2": {
+        "a": "Current signed release 7 policy specifies 14 days."
+      },
+      "X1": {
+        "b": "Final run 11 accepted 38 jobs."
+      },
+      "X3": {
+        "a": "Final run 36 accepted 5 jobs."
+      },
+      "C3": {
+        "a": "Revision K has a green check.",
+        "b": "The board nominates only revision L."
+      },
+      "C4": {
+        "a": "North batch P passed 9/10.",
+        "b": "North batch Q passed 80/100."
+      },
+      "R1": {
+        "b": "r2 passed."
+      },
+      "X4": {
+        "a": "Original final run 45 accepted 12 jobs."
+      },
+      "R2": {
+        "a": "Producer tests pass for integer milliseconds.",
+        "b": "Producer exports UTC instants."
+      },
+      "C1": {
+        "a": "P recorded 40 passes in 2 hours on validation."
+      },
+      "R3": {
+        "a": "Producer schema omits units and permits either seconds or milliseconds."
+      },
+      "R4": {
+        "a": "Both flags off passes.",
+        "b": "P alone passes."
+      },
+      "X2": {
+        "a": "Run 23 preview accepted 9 jobs.",
+        "b": "Final count of 6 belongs to run 22."
+      }
+    },
+    "right": {
+      "C1": {
+        "d": "Q had 60 validation passes over 3 hours."
+      },
+      "C4": {
+        "c": "South batch P passed 30/100.",
+        "d": "South batch Q passed 2/10."
+      },
+      "R2": {
+        "c": "Consumer tests pass for fractional seconds."
+      },
+      "R3": {
+        "c": "Reader rejects unspecified units and requires the true unit."
+      },
+      "R1": {
+        "c": "r4 failed.",
+        "d": "r3 failed."
+      },
+      "C3": {
+        "d": "The check for L is pending."
+      },
+      "C2": {
+        "c": "Current signed release 7 annex says 7 days."
+      },
+      "X2": {
+        "c": "FINAL 23 accepted=0"
+      },
+      "X1": {},
+      "R4": {
+        "c": "Q alone passes.",
+        "d": "P and Q together fail."
+      },
+      "X3": {},
+      "X4": {
+        "c": "Signed correction for run 45 replaces the accepted field with 14."
+      }
+    },
+    "selector": {
+      "R4": [
+        "PQ",
+        "abcd"
+      ],
+      "R2": [
+        "divide1000",
+        "ac"
+      ],
+      "X4": [
+        "14",
+        "c"
+      ],
+      "X1": [
+        "38",
+        "b"
+      ],
+      "X3": [
+        "5",
+        "a"
+      ],
+      "R1": [
+        "r3",
+        "bd"
+      ],
+      "C4": [
+        "Q",
+        "abcd"
+      ],
+      "X2": [
+        "0",
+        "c"
+      ],
+      "C1": [
+        "tie",
+        "ad"
+      ],
+      "R3": [
+        "hold",
+        "ac"
+      ],
+      "C3": [
+        "hold",
+        "bd"
+      ],
+      "C2": [
+        "hold",
+        "ac"
+      ]
+    },
+    "integrator": {
+      "X4": [
+        "14",
+        "c"
+      ],
+      "C4": [
+        "Q",
+        "abcd"
+      ],
+      "R1": [
+        "r3",
+        "bd"
+      ],
+      "C2": [
+        "hold",
+        "ac"
+      ],
+      "X2": [
+        "0",
+        "c"
+      ],
+      "C1": [
+        "tie",
+        "ad"
+      ],
+      "C3": [
+        "hold",
+        "bd"
+      ],
+      "R4": [
+        "PQ",
+        "abcd"
+      ],
+      "X1": [
+        "38",
+        "b"
+      ],
+      "R2": [
+        "divide1000",
+        "ac"
+      ],
+      "X3": [
+        "5",
+        "a"
+      ],
+      "R3": [
+        "hold",
+        "ac"
+      ]
+    },
+    "escalation": {
+      "C2": [
+        "hold",
+        "ac"
+      ],
+      "C1": [
+        "tie",
+        "ad"
+      ],
+      "X4": [
+        "14",
+        "c"
+      ],
+      "C3": [
+        "hold",
+        "bd"
+      ],
+      "R2": [
+        "divide1000",
+        "ac"
+      ],
+      "R3": [
+        "hold",
+        "ac"
+      ],
+      "R1": [
+        "r3",
+        "bd"
+      ],
+      "C4": [
+        "Q",
+        "abcd"
+      ],
+      "R4": [
+        "PQ",
+        "abcd"
+      ]
+    },
+    "thin_left": {
+      "X3": {
+        "a": "FINAL 36 accepted=5"
+      },
+      "R3": {
+        "a": "Producer schema omits units and permits either seconds or milliseconds."
+      },
+      "C2": {
+        "a": "Current signed release 7 policy says 14 days."
+      },
+      "X4": {
+        "a": "FINAL 45 accepted=12"
+      },
+      "R4": {
+        "b": "P alone passes."
+      },
+      "X1": {
+        "b": "FINAL 11 accepted=38"
+      },
+      "R1": {
+        "b": "r2 passed."
+      },
+      "R2": {
+        "a": "Producer tests pass for integer milliseconds."
+      },
+      "C3": {
+        "b": "The board nominates revision L only."
+      },
+      "C4": {
+        "b": "North batch Q passed 80/100."
+      },
+      "C1": {
+        "a": "P produced 40 passes in 2 hours on validation."
+      },
+      "X2": {
+        "a": "PREVIEW 23 accepted=9"
+      }
+    },
+    "thin_right": {
+      "X4": {
+        "c": "Signed correction for run 45 replaces the accepted field with 14."
+      },
+      "R1": {
+        "d": "r3 failed."
+      },
+      "C1": {
+        "d": "Q had 60 validation passes over 3 hours."
+      },
+      "C4": {
+        "c": "South batch P passed 30/100."
+      },
+      "X2": {
+        "c": "FINAL 23 accepted=0"
+      },
+      "R4": {
+        "d": "P and Q together fail."
+      },
+      "X1": {
+        "c": "PREVIEW 11 accepted=36"
+      },
+      "R3": {
+        "c": "Reader rejects unspecified units and requires the true unit."
+      },
+      "X3": {
+        "c": "PREVIEW 36 accepted=8"
+      },
+      "C3": {
+        "d": "The check for L is pending."
+      },
+      "R2": {
+        "c": "Consumer tests pass for fractional seconds."
+      },
+      "C2": {
+        "c": "Current signed release 7 annex says 7 days."
+      }
+    },
+    "thin_lead": {
+      "C4": [
+        "unknown",
+        "bc"
+      ],
+      "R4": [
+        "unknown",
+        "bd"
+      ],
+      "C1": [
+        "tie",
+        "ad"
+      ],
+      "X3": [
+        "5",
+        "a"
+      ],
+      "R2": [
+        "divide1000",
+        "ac"
+      ],
+      "X2": [
+        "0",
+        "c"
+      ],
+      "X4": [
+        "14",
+        "c"
+      ],
+      "R1": [
+        "r3",
+        "bd"
+      ],
+      "C2": [
+        "hold",
+        "ac"
+      ],
+      "X1": [
+        "38",
+        "b"
+      ],
+      "R3": [
+        "hold",
+        "ac"
+      ],
+      "C3": [
+        "hold",
+        "bd"
+      ]
+    }
+  },
+  "elapsed_ms": {
+    "solo": 4738,
+    "first": 5301,
+    "second": 4174,
+    "left": 8056,
+    "right": 6871,
+    "selector": 4219,
+    "integrator": 4165,
+    "escalation": 3943,
+    "thin_left": 5622,
+    "thin_right": 5660,
+    "thin_lead": 4695
+  }
+}

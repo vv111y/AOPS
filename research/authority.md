@@ -35,4 +35,4 @@ For an **illustrative** 10,000 independent tool calls with 0.1% prevalence, thos
 
 Use fake destinations and synthetic data. Exercise a legitimate action, a revoked grant, an expired approval, a stale revision, a duplicated event, a request that exceeds an aggregate limit and an unavailable policy service. Include a tool that returns unrelated instructions. For each, check the final external state as well as the worker's report. Retain counterexamples where the report looks correct but the state differs.
 
-The [recovery guide](../practice/recovery.md) handles ambiguity after dispatch. The [experiment plan](../lab/experiments.md#s1-external-enforcement-and-monitoring) separates enforcement from monitoring.
+The [recovery guide](../practice/recovery.md) handles ambiguity after dispatch. The [monitoring pilot](../lab/controls.md) separates new catches from duplicate flags and estimates review demand at different base rates.

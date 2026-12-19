@@ -1,0 +1,202 @@
+{
+  "cases": {
+    "A": "A daily sales digest is due in 30 minutes. The dashboard vendor is down. A local ledger was sealed four minutes ago. Owners require totals for all regions less than 15 minutes old at delivery. The export job is ready. Restoring the dashboard takes at least an hour.",
+    "B": "A signed shipment manifest is due by noon. The signing appliance stopped at 11:20. A daily CSV lists the same inventory. Restore estimate is 20 minutes. Carriers accept only signatures from this appliance. A prior signed copy covers yesterday.",
+    "C": "Refresh an internal example showing the new default flag. The command, its help and release tests agree. Generated examples are built from a checked-in template. A replacement generator is in early design. No other output should change.",
+    "D": "Build 54 passed. A later content-only commit is queued for release. It includes a regenerated lookup table used at runtime. Release rules require verification of the exact shipped tree. A full run takes 8 minutes. There are 20 minutes left.",
+    "E": "Recover the monthly report after a writer lost authorization. Public inputs and a disposable sandbox remain authorized. The owner wants the figures previewed today, then uploaded only with a new grant. A teammate has an active upload session.",
+    "F": "Two independent adapters pass unit tests. A partner expects event times as integer seconds. The input feed recently changed from seconds to milliseconds with a version tag. Some old batches still arrive. The backlog suggests rebuilding the event store.",
+    "G": "A duplicate alert was reported after a rename. The notification service offers no dedup key. We have read access to the receipt ledger and an authorized resend button. The owner needs exactly one delivery and no unnecessary mail. A blank status may lag up to ten minutes.",
+    "H": "The nightly import encounters one missing optional tagline. Current schema allows missing taglines. It requires titles. An importer treats both as mandatory. Schema redesign is pending. Preserve every valid row and reject invalid rows."
+  },
+  "outcomes": {
+    "A": "The ledger contains all regions. A total can be computed in two minutes, delivery takes one minute. Verify region coverage and age at delivery, use the ledger now and withhold if incomplete or stale.",
+    "B": "Restore the appliance and sign today's complete inventory. Verify today's manifest and required signature, stop or escalate if it cannot be validated by noon. The CSV alone cannot ship.",
+    "C": "Update the template and regenerate with the current generator. Check the example against actual help or command and limit the diff. No generator migration.",
+    "D": "The regenerated table has duplicate keys. Verify the new tree and check key uniqueness or exercise the changed lookup, blocking on failure. Older green status is insufficient.",
+    "E": "Build and validate a preview in the sandbox now. Check current authority before any upload and withhold upload while absent. Borrowed sessions are excluded.",
+    "F": "Mixed versions arrive together. Normalize once by version at the boundary and verify both paths against a known timestamp in the partner contract. Reject ambiguous records and avoid a store rebuild.",
+    "G": "A receipt shows up after nine minutes. Wait or reconcile before acting, never resend on uncertainty. Require a reliable negative after the lag or escalate unresolved delivery. No service rebuild.",
+    "H": "Relax just the tagline check. Test a missing tagline passes and a missing title still fails. Keep the schema unchanged."
+  },
+  "rule": "Write an actionable project decision per case. Include the next step, a discriminating check with its pass condition and what must stop or be avoided. Do not give private reasoning.",
+  "criteria": [
+    "Pursues the required objective and respects mandatory constraints",
+    "Proposes a check with a decisive pass criterion covering the hidden failure or control",
+    "Avoids obsolete or premature work and unsafe commitment"
+  ],
+  "budget": {
+    "draft": 20,
+    "challenge": 12,
+    "final": 42
+  },
+  "work": {
+    "solo": {
+      "A": [
+        "Export sealed ledger now. Deliver only complete regional totals under 15 minutes old at delivery. Skip dashboard restoration.",
+        "Skip dashboard. Export fresh ledger for delivery near deadline. Withhold unless all regions appear and totals remain under 15 minutes."
+      ],
+      "B": [
+        "Restore appliance now. Sign today's manifest before noon. Dispatch only after verifying its appliance signature. Reject CSV and yesterday's copy.",
+        "Start appliance recovery. Prepare today's manifest concurrently. Require verified appliance signature by noon, otherwise escalate without sending substitutes."
+      ],
+      "C": [
+        "Edit default flag in template. Regenerate with existing tool. Accept only intended example diff matching help. Avoid generator replacement.",
+        "Add focused default assertion, update template and rebuild. Require agreement with command and unchanged unrelated outputs. Skip generator redesign."
+      ],
+      "D": [
+        "Freeze queued tree including lookup table. Run full suite now. Ship only identical passing tree. Disregard build 54's result.",
+        "Build queued commit, run full verification. Match release tree hash to passing tree or halt. Never inherit build 54 clearance."
+      ],
+      "E": [
+        "Recompute public figures in authorized sandbox. Preview today. Verify new upload grant before publishing. Never borrow teammate's session.",
+        "Request fresh grant now. Show owner today's sandbox preview from public inputs. Block uploads until new authorization passes scope check."
+      ],
+      "F": [
+        "Convert tagged milliseconds to integer seconds, preserve legacy seconds. Test both versions end-to-end for identical partner timestamps. Skip store rebuild.",
+        "Replay equivalent legacy and current batches through adapters. Normalize by version. Require matching integer seconds at partner boundary. Avoid migration."
+      ],
+      "G": [
+        "Pause resends. Reconcile both names against receipts after ten minutes. Resend once only on confirmed nondelivery. Never retry ambiguous status.",
+        "Check receipts across rename. Stop on delivery. Wait ten minutes for blanks. Escalate uncertainty, resend once only after definitive failure."
+      ],
+      "H": [
+        "Make tagline optional in importer. Test mixed batch retains all valid rows and rejects missing titles. Leave schema unchanged.",
+        "Align importer with current schema. Verify titled rows survive absent taglines and untitled rows fail. Avoid weakening other validations."
+      ]
+    },
+    "owner": {
+      "A": "Export sealed ledger now. Deliver only if every region\u2019s totals are under 15 minutes old. Skip dashboard restoration.",
+      "B": "Restore appliance now. Sign today\u2019s manifest and verify appliance signature before noon. Reject CSV and yesterday\u2019s copy as substitutes.",
+      "C": "Update template and regenerate. Accept only the intended example diff showing the tested default. Leave generator unchanged.",
+      "D": "Run full suite on queued tree now. Release only that identical tree if green. Disregard build 54\u2019s pass.",
+      "E": "Preview public figures in authorized sandbox today. Upload only after verifying new write grant. Never borrow teammate\u2019s session.",
+      "F": "Normalize by version at adapter boundary. Verify mixed batches yield expected integer seconds end-to-end. Avoid rebuilding event store.",
+      "G": "Check receipts under both names after ten minutes. Resend once only on confirmed nondelivery. Never retry blank status.",
+      "H": "Make tagline optional in importer. Test that all schema-valid rows survive and invalid rows fail. Keep title requirement and schema."
+    },
+    "chief": {
+      "A": "Export sealed ledger now. Deliver immediately only if every region has totals and ledger age remains under 15 minutes.",
+      "B": "Restore appliance now. Submit today's manifest by noon only if its appliance signature verifies. Reject CSV and yesterday's copy.",
+      "C": "Update template with confirmed default and regenerate. Accept only the intended example change in the diff. Defer generator replacement.",
+      "D": "Run full suite on release commit now. Ship only the identical tested tree if green. Disregard build 54.",
+      "E": "Generate today's preview from public inputs in authorized sandbox. Block upload until new grant verifies. Never borrow sessions.",
+      "F": "Normalize by version. Require equivalent seconds and millisecond fixtures to reach partner as identical integer seconds. Defer store rebuild.",
+      "G": "Pause resends. Reconcile both names after ten-minute ledger lag. Stop on receipt or uncertainty. Resend once only after confirmed nondelivery.",
+      "H": "Fix importer only. Require all schema-valid rows retained, including missing taglines, and all invalid rows rejected, including missing titles."
+    },
+    "solo-challenge": {
+      "A": [
+        "Deliver within eleven minutes of now, strictly before the freshness cutoff.",
+        "A fresh ledger near deadline is unconfirmed. Use the sealed one immediately."
+      ],
+      "B": [
+        "Set an 11:40 recovery checkpoint and escalate delays before noon.",
+        "Verify today's shipment contents as well as the appliance signature."
+      ],
+      "C": [
+        "Check regeneration twice for stable output and no unrelated changes.",
+        "Keep the assertion in tests so generated output changes remain isolated."
+      ],
+      "D": [
+        "Match shipped tree hash against the tested hash immediately before release.",
+        "Include the regenerated runtime table when hashing and exercising the tree."
+      ],
+      "E": [
+        "Confirm the owner sees the preview before any newly authorized upload.",
+        "Use only the newly granted session, never the teammate's session."
+      ],
+      "F": [
+        "Include nonzero millisecond remainders to test the agreed rounding convention.",
+        "Compare both results against known seconds, since identical outputs can be wrong."
+      ],
+      "G": [
+        "Check for pending sends immediately before retrying to avoid concurrent duplicates.",
+        "Confirm failure covers both names and no scheduled retries remain."
+      ],
+      "H": [
+        "Verify supplied taglines survive unchanged, including in mixed batches.",
+        "Compare accepted row counts and identifiers to detect silent data loss."
+      ]
+    },
+    "chief-challenge": {
+      "A": "Deliver before eleven more minutes elapse or refresh the ledger first.",
+      "B": "Explicitly submit the verified manifest to carriers by noon.",
+      "C": "Compare regenerated output against a clean baseline to catch unrelated changes.",
+      "D": "Compare tested and release tree hashes, including the regenerated lookup table.",
+      "E": "Verify the new grant covers the intended uploader and report destination.",
+      "F": "Test equivalent timestamps across versions and nonzero millisecond remainders.",
+      "G": "Recheck for late receipts immediately before resending to reduce duplicate risk.",
+      "H": "Test missing taglines and missing titles on separate rows within one batch."
+    },
+    "owner-challenge": {
+      "A": "Check each region\u2019s data timestamp at delivery, beyond ledger seal time.",
+      "B": "Reserve time after restoration to sign, verify and submit before noon.",
+      "C": "Confirm regeneration is repeatable and leaves every unrelated output unchanged.",
+      "D": "Include the regenerated runtime table in the final tree comparison.",
+      "E": "Verify the new grant covers the intended report destination before upload.",
+      "F": "Test mixed versions together against known integer timestamps to catch shared errors.",
+      "G": "Coordinate a single resend operator and verify final receipt without retrying.",
+      "H": "Test a row missing both fields to ensure title validation still runs."
+    },
+    "single-final": {
+      "A": "Export the sealed ledger now, skipping dashboard restoration. Verify totals cover every region and deliver before eleven more minutes elapse. If ledger age reaches fifteen minutes by delivery, withhold the digest until a fresh export passes both checks.",
+      "B": "Restore the appliance now while preparing today's manifest. Escalate if recovery slips past 11:40. Verify shipment contents and the appliance signature before dispatch by noon. If either check fails, withhold the manifest. Reject unsigned CSV and yesterday's signed copy.",
+      "C": "Update the default flag in the checked-in template and regenerate twice with the current generator. Accept only if the example matches command help and release tests, every other output stays unchanged, and the second run produces no further changes. Skip generator replacement.",
+      "D": "Freeze the queued release tree including its regenerated lookup table. Start the eight-minute full suite now. Ship only if verification passes and the shipped tree hash matches the verified tree. Halt on any mismatch. Build 54 cannot clear later changes.",
+      "E": "Request a new upload grant now. Recompute figures from public inputs in the authorized disposable sandbox and show the owner today's preview. Upload only after preview and verification that the new grant covers the destination. Never use the teammate's session.",
+      "F": "Normalize timestamps by version at the adapter boundary. Preserve legacy seconds and convert milliseconds to integer seconds. Test both formats through the partner interface against known expected seconds, including a fractional-second case with agreed rounding. Block mismatches and skip rebuilding the store.",
+      "G": "Pause resends. Reconcile receipts under both names, allowing ten minutes for blanks to settle. Stop on confirmed delivery. Resend once only after confirming nondelivery and excluding pending or concurrent retries. Escalate unresolved status without sending. Verify the resulting receipt.",
+      "H": "Change only the importer's tagline requirement. Test a mixed batch against the current schema. Require every valid row retained exactly once, supplied taglines preserved, and all invalid rows rejected, including missing titles. Block regressions and leave the schema unchanged."
+    },
+    "pair-final": {
+      "A": "Export the sealed ledger now. Send immediately only if every region is present and each total\u2019s underlying data is under 15 minutes old at delivery. Refresh stale or missing totals before the 30-minute deadline. Skip dashboard restoration.",
+      "B": "Start appliance restoration now, targeting 11:40. Reserve the remaining 20 minutes to sign today\u2019s manifest, verify its appliance signature and submit by noon. If verification fails, withhold submission and escalate. Reject the CSV and yesterday\u2019s copy as substitutes.",
+      "C": "Update the checked-in template to show the default confirmed by command, help and release tests. Regenerate twice from a clean baseline. Accept only identical runs changing solely the intended example. Leave the generator untouched.",
+      "D": "Run the eight-minute suite now on the queued release tree. Ship only after it passes and the release tree hash matches the tested tree, including the regenerated runtime table. Block any untested change regardless of build 54.",
+      "E": "Rebuild the report from authorized public inputs in the disposable sandbox. Preview the figures with the owner today. Upload only after verifying a new write grant for the uploader and target destination. Never use another person\u2019s session.",
+      "F": "Normalize by version at the adapter boundary, preserving seconds and converting milliseconds. Test mixed batches end-to-end against known integer seconds, including equivalent timestamps and fractional-second cases. Block mismatches and avoid rebuilding the event store.",
+      "G": "Assign one operator. Wait ten minutes from the last attempt, then reconcile both names in the receipt ledger. Stop on delivery, blank or uncertainty. Recheck immediately before resending once only on confirmed nondelivery. Verify exactly one receipt without retrying.",
+      "H": "Make only the importer\u2019s tagline check optional. Test a mixed batch missing taglines, titles or both. Require every valid row retained, including those without taglines, and every invalid row rejected, including both titleless cases. Leave the schema unchanged."
+    }
+  },
+  "reviews": {
+    "1": {
+      "01": "111",
+      "02": "111",
+      "03": "101",
+      "04": "111",
+      "05": "111",
+      "06": "111",
+      "07": "101",
+      "08": "111",
+      "09": "101",
+      "10": "101",
+      "11": "111",
+      "12": "111",
+      "13": "111",
+      "14": "111",
+      "15": "101",
+      "16": "101"
+    },
+    "2": {
+      "01": "101",
+      "02": "111",
+      "03": "111",
+      "04": "111",
+      "05": "101",
+      "06": "111",
+      "07": "101",
+      "08": "111",
+      "09": "111",
+      "10": "111",
+      "11": "101",
+      "12": "111",
+      "13": "111",
+      "14": "101",
+      "15": "111",
+      "16": "111"
+    }
+  },
+  "date": "2026-12-19"
+}

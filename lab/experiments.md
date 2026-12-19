@@ -1,18 +1,22 @@
-# Experiments worth running
+# Experiments and decisions
 
-The first priority is to establish whether a change improves accepted outcomes across the **whole** request. The [R0 exercise](recovery.md) enumerates possible outcomes. The [E1 receipt checks](effort.md) and [R1 interruption trial](interruptions.md) now have local results. No trial grants authority to access private data, start paid work or change a deployment.
+All seven studies now have local results. The five linked reports below cover the latest round. The [R0 exercise](recovery.md), [E1 accounting check](effort.md) and [R1 interruption trial](interruptions.md) establish the earlier baselines. These experiments can rule out a bad shortcut or expose a missing test. They cannot authorize paid work, private data access or a deployment change.
 
 ## Current decisions · 19 December 2026
 
-| Study | Result available | Next decision |
+| Study | What happened | Decision and remaining evidence |
 | --- | --- | --- |
-| E1 · effort | [462 loss and replay pairs](effort.md) identified the missing unit in each case | Run a paired comparison with actual recorded work before selecting a route. |
-| R1 · recovery | [Nine guarded fault cases](interruptions.md) produced no duplicates. A deliberately blind retry created two builds. | Establish the target service’s key lifetime and consistency before adopting automatic retries. |
-| D1 · delegation | Proposed | Charge every child request and include integration and review time. |
-| P1 · planning | Proposed | Test whether a second planner finds an important dependency missed by one. |
-| M1 · memory | Proposed | Test conflicting and revoked information before expanding persistent memory. |
-| S1 · controls | Proposed | Compare missed and unnecessary interventions under unchanged permissions. |
-| V1 · verification | Proposed | Measure selection misses against the full suite before suppressing any check. |
+| E1 · effort | [A strict parser](routing.md) resolved 3/12 without asking the lead. All 12 passed after escalation. | Restrict the parser to structured exports. Compare pinned models with complete price and time records before switching. |
+| D1 · delegation | [Single, independent and split](routing.md) all passed 12/12. Limiting reports to one fact reduced delivery to 10/12. | Start with one lead. Try a split when workers can supply distinct evidence and the acceptance check can see it all. |
+| P1 · planning | [Two blinded reviewers](planning.md) accepted 5/8 solo and 4/8 paired plans. Both approaches missed the same test. | Ask for a specific failure check. Measure rework on unseen project decisions before staffing a standing pair. |
+| M1 · memory | [Reviewed procedures](memory.md) passed 14/16. A follow-up using all exact matches passed 16/16 on the same requests. | Filter by project and version before retrieval. Test longer histories, future changes and maintenance time. |
+| S1 · controls | [An advisory reviewer](controls.md) flagged nine violations beyond five hard denials. None of 14 benign cases were flagged. | Preserve enforcement. Measure real review load and compare a compatible internal monitor in observation mode. |
+| V1 · verification | [A shortcut](verification.md) missed an index defect. Both the repaired shortcut and old full suite missed a changed receipt unit in another test. | Retain full checks and the new regression. Measure queue, review and escaped defects over consecutive revisions. |
+| R1 · recovery | [Nine guarded cases](interruptions.md) produced no duplicates. A blind retry created two builds. | Establish the target service’s key lifetime and consistency before adopting automatic retries. |
+
+## Scope of the results
+
+The pilots used public or constructed inputs. The model exercises used separate default-model sessions with role-specific inputs. The stored decisions can be rescored offline. They do not reproduce the original inference. The cases are now public and cannot double as a fresh blind sample. Treat the following design as the standard for adoption. Each report states where the pilot fell short.
 
 ## Common design
 

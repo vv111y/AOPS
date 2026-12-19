@@ -1,0 +1,1485 @@
+{
+  "source_sha256": "0d6e5bd04a77ab01921d080c4d2c90e35a07333d3e3d24114cf590a906278fc7",
+  "tree": "674e65d91782daf637707164727985ce3287d225",
+  "seed": 1219,
+  "python": "3.12.16",
+  "summary": {
+    "misses": [
+      "index"
+    ],
+    "false_rejections": [],
+    "batch_saved_ns": 2294172050,
+    "shared_successes": 4,
+    "median_delivery_saved_ns": 460518843.0,
+    "decision": "reject selector"
+  },
+  "pairs": [
+    {
+      "case": "mixed",
+      "order": [
+        "shadow",
+        "full"
+      ],
+      "shadow": {
+        "attempts": [
+          {
+            "target": "415a2a98367d39043a852937abd8b4ba51257bd27b6a8bb10341a75c6b24ea2c",
+            "current": "415a2a98367d39043a852937abd8b4ba51257bd27b6a8bb10341a75c6b24ea2c",
+            "checks": [
+              {
+                "name": "catalogue",
+                "ns": 135917445,
+                "error": null
+              },
+              {
+                "name": "all",
+                "ns": 487649312,
+                "error": null
+              }
+            ],
+            "fallback": false,
+            "decision": "accept",
+            "ns": {
+              "queue": 1973,
+              "check": 623713480,
+              "review": 8969478,
+              "acceptance": 560,
+              "delivery": 381437
+            }
+          }
+        ],
+        "elapsed_ns": 633526132
+      },
+      "full": {
+        "attempts": [
+          {
+            "target": "415a2a98367d39043a852937abd8b4ba51257bd27b6a8bb10341a75c6b24ea2c",
+            "current": "415a2a98367d39043a852937abd8b4ba51257bd27b6a8bb10341a75c6b24ea2c",
+            "checks": [
+              {
+                "name": "catalogue",
+                "ns": 156010286,
+                "error": null
+              },
+              {
+                "name": "all",
+                "ns": 479207858,
+                "error": null
+              }
+            ],
+            "fallback": false,
+            "decision": "accept",
+            "ns": {
+              "queue": 2594,
+              "check": 635270013,
+              "review": 8334207,
+              "acceptance": 451,
+              "delivery": 73120
+            }
+          }
+        ],
+        "elapsed_ns": 644138097
+      }
+    },
+    {
+      "case": "index",
+      "order": [
+        "shadow",
+        "full"
+      ],
+      "shadow": {
+        "attempts": [
+          {
+            "target": "b097ad36db6e02a2b553d27301b9ac3f1c4c5975ca10e824e40d288ce5a3c4c9",
+            "current": "b097ad36db6e02a2b553d27301b9ac3f1c4c5975ca10e824e40d288ce5a3c4c9",
+            "checks": [
+              {
+                "name": "updates",
+                "ns": 105228628,
+                "error": null
+              }
+            ],
+            "fallback": false,
+            "decision": "accept",
+            "ns": {
+              "queue": 1122,
+              "check": 105371964,
+              "review": 8115627,
+              "acceptance": 551,
+              "delivery": 76265
+            }
+          }
+        ],
+        "elapsed_ns": 113961788
+      },
+      "full": {
+        "attempts": [
+          {
+            "target": "b097ad36db6e02a2b553d27301b9ac3f1c4c5975ca10e824e40d288ce5a3c4c9",
+            "current": "b097ad36db6e02a2b553d27301b9ac3f1c4c5975ca10e824e40d288ce5a3c4c9",
+            "checks": [
+              {
+                "name": "catalogue",
+                "ns": 44401215,
+                "error": "Index stale."
+              },
+              {
+                "name": "all",
+                "ns": 552161612,
+                "error": null
+              }
+            ],
+            "fallback": false,
+            "decision": "reject",
+            "ns": {
+              "queue": 1091,
+              "check": 596617909,
+              "review": 11677982,
+              "acceptance": 440,
+              "delivery": null
+            }
+          }
+        ],
+        "elapsed_ns": 608712381
+      }
+    },
+    {
+      "case": "equivalent",
+      "order": [
+        "full",
+        "shadow"
+      ],
+      "full": {
+        "attempts": [
+          {
+            "target": "e8527e796ed98e78ec30816195fd1bbf0f01bd894d789e395b9861c5824d3a45",
+            "current": "e8527e796ed98e78ec30816195fd1bbf0f01bd894d789e395b9861c5824d3a45",
+            "checks": [
+              {
+                "name": "catalogue",
+                "ns": 143343285,
+                "error": null
+              },
+              {
+                "name": "all",
+                "ns": 520664326,
+                "error": null
+              }
+            ],
+            "fallback": false,
+            "decision": "accept",
+            "ns": {
+              "queue": 1423,
+              "check": 664054942,
+              "review": 8118250,
+              "acceptance": 411,
+              "delivery": 72059
+            }
+          }
+        ],
+        "elapsed_ns": 672769915
+      },
+      "shadow": {
+        "attempts": [
+          {
+            "target": "e8527e796ed98e78ec30816195fd1bbf0f01bd894d789e395b9861c5824d3a45",
+            "current": "e8527e796ed98e78ec30816195fd1bbf0f01bd894d789e395b9861c5824d3a45",
+            "checks": [
+              {
+                "name": "effort",
+                "ns": 169861003,
+                "error": null
+              }
+            ],
+            "fallback": false,
+            "decision": "accept",
+            "ns": {
+              "queue": 1442,
+              "check": 169993765,
+              "review": 12762838,
+              "acceptance": 601,
+              "delivery": 92439
+            }
+          }
+        ],
+        "elapsed_ns": 183281886
+      }
+    },
+    {
+      "case": "link",
+      "order": [
+        "shadow",
+        "full"
+      ],
+      "shadow": {
+        "attempts": [
+          {
+            "target": "76b38c79abc40c6213cd592bf2cfd10d135c2a3109ba210c7d01fb44b6aaddac",
+            "current": "76b38c79abc40c6213cd592bf2cfd10d135c2a3109ba210c7d01fb44b6aaddac",
+            "checks": [
+              {
+                "name": "catalogue",
+                "ns": 169519687,
+                "error": null
+              }
+            ],
+            "fallback": false,
+            "decision": "accept",
+            "ns": {
+              "queue": 1051,
+              "check": 169601261,
+              "review": 10003787,
+              "acceptance": 461,
+              "delivery": 91639
+            }
+          }
+        ],
+        "elapsed_ns": 180095489
+      },
+      "full": {
+        "attempts": [
+          {
+            "target": "76b38c79abc40c6213cd592bf2cfd10d135c2a3109ba210c7d01fb44b6aaddac",
+            "current": "76b38c79abc40c6213cd592bf2cfd10d135c2a3109ba210c7d01fb44b6aaddac",
+            "checks": [
+              {
+                "name": "catalogue",
+                "ns": 190636970,
+                "error": null
+              },
+              {
+                "name": "all",
+                "ns": 527794997,
+                "error": null
+              }
+            ],
+            "fallback": false,
+            "decision": "accept",
+            "ns": {
+              "queue": 1412,
+              "check": 718561923,
+              "review": 8527107,
+              "acceptance": 451,
+              "delivery": 74753
+            }
+          }
+        ],
+        "elapsed_ns": 727601394
+      }
+    },
+    {
+      "case": "zero",
+      "order": [
+        "shadow",
+        "full"
+      ],
+      "shadow": {
+        "attempts": [
+          {
+            "target": "2b418931a43a17578120f49ffc937df422079e7b344f0eba46fcc27683286700",
+            "current": "2b418931a43a17578120f49ffc937df422079e7b344f0eba46fcc27683286700",
+            "checks": [
+              {
+                "name": "effort",
+                "ns": 114360423,
+                "error": "ValueError: Expected nonnegative integer quantity"
+              },
+              {
+                "name": "catalogue",
+                "ns": 166515511,
+                "error": null
+              },
+              {
+                "name": "all",
+                "ns": 496011920,
+                "error": "ValueError: Expected nonnegative integer quantity"
+              }
+            ],
+            "fallback": true,
+            "decision": "reject",
+            "ns": {
+              "queue": 1131,
+              "check": 777080806,
+              "review": 10931880,
+              "acceptance": 511,
+              "delivery": null
+            }
+          }
+        ],
+        "elapsed_ns": 788461374
+      },
+      "full": {
+        "attempts": [
+          {
+            "target": "2b418931a43a17578120f49ffc937df422079e7b344f0eba46fcc27683286700",
+            "current": "2b418931a43a17578120f49ffc937df422079e7b344f0eba46fcc27683286700",
+            "checks": [
+              {
+                "name": "catalogue",
+                "ns": 170759050,
+                "error": null
+              },
+              {
+                "name": "all",
+                "ns": 486619755,
+                "error": "ValueError: Expected nonnegative integer quantity"
+              }
+            ],
+            "fallback": false,
+            "decision": "reject",
+            "ns": {
+              "queue": 1342,
+              "check": 657493620,
+              "review": 8463130,
+              "acceptance": 620,
+              "delivery": null
+            }
+          }
+        ],
+        "elapsed_ns": 666438637
+      }
+    },
+    {
+      "case": "merge",
+      "order": [
+        "full",
+        "shadow"
+      ],
+      "full": {
+        "attempts": [
+          {
+            "target": "965227f7a905953d79701e29ebedcd2e016c31a5e4fe965816c08337486cd5f8",
+            "current": "965227f7a905953d79701e29ebedcd2e016c31a5e4fe965816c08337486cd5f8",
+            "checks": [
+              {
+                "name": "catalogue",
+                "ns": 74600390,
+                "error": "Missing anchor in METHOD.md:"
+              },
+              {
+                "name": "all",
+                "ns": 422154146,
+                "error": null
+              }
+            ],
+            "fallback": false,
+            "decision": "reject",
+            "ns": {
+              "queue": 1442,
+              "check": 496826115,
+              "review": 8404551,
+              "acceptance": 571,
+              "delivery": null
+            }
+          }
+        ],
+        "elapsed_ns": 505702790
+      },
+      "shadow": {
+        "attempts": [
+          {
+            "target": "965227f7a905953d79701e29ebedcd2e016c31a5e4fe965816c08337486cd5f8",
+            "current": "965227f7a905953d79701e29ebedcd2e016c31a5e4fe965816c08337486cd5f8",
+            "checks": [
+              {
+                "name": "catalogue",
+                "ns": 59157031,
+                "error": "Missing anchor in METHOD.md:"
+              },
+              {
+                "name": "catalogue",
+                "ns": 64280224,
+                "error": "Missing anchor in METHOD.md:"
+              },
+              {
+                "name": "all",
+                "ns": 442126895,
+                "error": null
+              }
+            ],
+            "fallback": true,
+            "decision": "reject",
+            "ns": {
+              "queue": 1192,
+              "check": 565669359,
+              "review": 8017827,
+              "acceptance": 571,
+              "delivery": null
+            }
+          }
+        ],
+        "elapsed_ns": 574119710
+      }
+    },
+    {
+      "case": "heading",
+      "order": [
+        "shadow",
+        "full"
+      ],
+      "shadow": {
+        "attempts": [
+          {
+            "target": "5aab0a6ca81306658c0f23427ffae57ef6b097a20b32472ad1af9cdfb7ef0733",
+            "current": "5aab0a6ca81306658c0f23427ffae57ef6b097a20b32472ad1af9cdfb7ef0733",
+            "checks": [
+              {
+                "name": "catalogue",
+                "ns": 150609829,
+                "error": null
+              }
+            ],
+            "fallback": false,
+            "decision": "accept",
+            "ns": {
+              "queue": 1132,
+              "check": 150655298,
+              "review": 8422328,
+              "acceptance": 551,
+              "delivery": 79339
+            }
+          }
+        ],
+        "elapsed_ns": 159581677
+      },
+      "full": {
+        "attempts": [
+          {
+            "target": "5aab0a6ca81306658c0f23427ffae57ef6b097a20b32472ad1af9cdfb7ef0733",
+            "current": "5aab0a6ca81306658c0f23427ffae57ef6b097a20b32472ad1af9cdfb7ef0733",
+            "checks": [
+              {
+                "name": "catalogue",
+                "ns": 129453958,
+                "error": null
+              },
+              {
+                "name": "all",
+                "ns": 453310691,
+                "error": null
+              }
+            ],
+            "fallback": false,
+            "decision": "accept",
+            "ns": {
+              "queue": 1302,
+              "check": 582811290,
+              "review": 7834339,
+              "acceptance": 411,
+              "delivery": 67011
+            }
+          }
+        ],
+        "elapsed_ns": 591131334
+      }
+    },
+    {
+      "case": "stale",
+      "order": [
+        "full",
+        "shadow"
+      ],
+      "full": {
+        "attempts": [
+          {
+            "target": "76b38c79abc40c6213cd592bf2cfd10d135c2a3109ba210c7d01fb44b6aaddac",
+            "current": "e26435c869ff21659f88daa91560c808c4d958eb33dde242f7da14d52050a97b",
+            "checks": [
+              {
+                "name": "catalogue",
+                "ns": 131719381,
+                "error": null
+              },
+              {
+                "name": "all",
+                "ns": 467360327,
+                "error": null
+              }
+            ],
+            "fallback": false,
+            "decision": "retry",
+            "ns": {
+              "queue": 1032,
+              "check": 599127260,
+              "review": 8183660,
+              "acceptance": 401,
+              "delivery": null
+            }
+          },
+          {
+            "target": "e26435c869ff21659f88daa91560c808c4d958eb33dde242f7da14d52050a97b",
+            "current": "e26435c869ff21659f88daa91560c808c4d958eb33dde242f7da14d52050a97b",
+            "checks": [
+              {
+                "name": "catalogue",
+                "ns": 49309796,
+                "error": "Missing target in METHOD.md:"
+              },
+              {
+                "name": "all",
+                "ns": 531142917,
+                "error": null
+              }
+            ],
+            "fallback": false,
+            "decision": "reject",
+            "ns": {
+              "queue": 1111,
+              "check": 580509730,
+              "review": 8007354,
+              "acceptance": 410,
+              "delivery": null
+            }
+          }
+        ],
+        "elapsed_ns": 1196624417
+      },
+      "shadow": {
+        "attempts": [
+          {
+            "target": "76b38c79abc40c6213cd592bf2cfd10d135c2a3109ba210c7d01fb44b6aaddac",
+            "current": "e26435c869ff21659f88daa91560c808c4d958eb33dde242f7da14d52050a97b",
+            "checks": [
+              {
+                "name": "catalogue",
+                "ns": 144122985,
+                "error": null
+              }
+            ],
+            "fallback": false,
+            "decision": "retry",
+            "ns": {
+              "queue": 1332,
+              "check": 144137968,
+              "review": 8514811,
+              "acceptance": 350,
+              "delivery": null
+            }
+          },
+          {
+            "target": "e26435c869ff21659f88daa91560c808c4d958eb33dde242f7da14d52050a97b",
+            "current": "e26435c869ff21659f88daa91560c808c4d958eb33dde242f7da14d52050a97b",
+            "checks": [
+              {
+                "name": "catalogue",
+                "ns": 58145363,
+                "error": "Missing target in METHOD.md:"
+              },
+              {
+                "name": "all",
+                "ns": 465187174,
+                "error": null
+              }
+            ],
+            "fallback": false,
+            "decision": "reject",
+            "ns": {
+              "queue": 1312,
+              "check": 523395352,
+              "review": 9039792,
+              "acceptance": 550,
+              "delivery": null
+            }
+          }
+        ],
+        "elapsed_ns": 685918859
+      }
+    }
+  ],
+  "post_hoc": {
+    "source_sha256": "0d6e5bd04a77ab01921d080c4d2c90e35a07333d3e3d24114cf590a906278fc7",
+    "tree": "674e65d91782daf637707164727985ce3287d225",
+    "seed": 1220,
+    "python": "3.12.16",
+    "summary": {
+      "misses": [],
+      "false_rejections": [],
+      "batch_saved_ns": 1814748618,
+      "shared_successes": 4,
+      "median_delivery_saved_ns": 365557652.5,
+      "decision": "further shadow testing"
+    },
+    "pairs": [
+      {
+        "case": "equivalent",
+        "order": [
+          "full",
+          "repair"
+        ],
+        "full": {
+          "attempts": [
+            {
+              "target": "e8527e796ed98e78ec30816195fd1bbf0f01bd894d789e395b9861c5824d3a45",
+              "current": "e8527e796ed98e78ec30816195fd1bbf0f01bd894d789e395b9861c5824d3a45",
+              "checks": [
+                {
+                  "name": "catalogue",
+                  "ns": 142501221,
+                  "error": null
+                },
+                {
+                  "name": "all",
+                  "ns": 431662877,
+                  "error": null
+                }
+              ],
+              "fallback": false,
+              "decision": "accept",
+              "ns": {
+                "queue": 2053,
+                "check": 574297709,
+                "review": 9441949,
+                "acceptance": 781,
+                "delivery": 434357
+              }
+            }
+          ],
+          "elapsed_ns": 584572637
+        },
+        "repair": {
+          "attempts": [
+            {
+              "target": "e8527e796ed98e78ec30816195fd1bbf0f01bd894d789e395b9861c5824d3a45",
+              "current": "e8527e796ed98e78ec30816195fd1bbf0f01bd894d789e395b9861c5824d3a45",
+              "checks": [
+                {
+                  "name": "effort",
+                  "ns": 143536017,
+                  "error": null
+                }
+              ],
+              "fallback": false,
+              "decision": "accept",
+              "ns": {
+                "queue": 3015,
+                "check": 143660606,
+                "review": 8064918,
+                "acceptance": 701,
+                "delivery": 74342
+              }
+            }
+          ],
+          "elapsed_ns": 152204288
+        }
+      },
+      {
+        "case": "heading",
+        "order": [
+          "full",
+          "repair"
+        ],
+        "full": {
+          "attempts": [
+            {
+              "target": "5aab0a6ca81306658c0f23427ffae57ef6b097a20b32472ad1af9cdfb7ef0733",
+              "current": "5aab0a6ca81306658c0f23427ffae57ef6b097a20b32472ad1af9cdfb7ef0733",
+              "checks": [
+                {
+                  "name": "catalogue",
+                  "ns": 134622888,
+                  "error": null
+                },
+                {
+                  "name": "all",
+                  "ns": 414313149,
+                  "error": null
+                }
+              ],
+              "fallback": false,
+              "decision": "accept",
+              "ns": {
+                "queue": 1302,
+                "check": 548982106,
+                "review": 7806147,
+                "acceptance": 491,
+                "delivery": 64858
+              }
+            }
+          ],
+          "elapsed_ns": 557247907
+        },
+        "repair": {
+          "attempts": [
+            {
+              "target": "5aab0a6ca81306658c0f23427ffae57ef6b097a20b32472ad1af9cdfb7ef0733",
+              "current": "5aab0a6ca81306658c0f23427ffae57ef6b097a20b32472ad1af9cdfb7ef0733",
+              "checks": [
+                {
+                  "name": "catalogue",
+                  "ns": 231762778,
+                  "error": null
+                }
+              ],
+              "fallback": false,
+              "decision": "accept",
+              "ns": {
+                "queue": 1222,
+                "check": 232074830,
+                "review": 18148455,
+                "acceptance": 571,
+                "delivery": 553937
+              }
+            }
+          ],
+          "elapsed_ns": 251358321
+        }
+      },
+      {
+        "case": "mixed",
+        "order": [
+          "repair",
+          "full"
+        ],
+        "repair": {
+          "attempts": [
+            {
+              "target": "415a2a98367d39043a852937abd8b4ba51257bd27b6a8bb10341a75c6b24ea2c",
+              "current": "415a2a98367d39043a852937abd8b4ba51257bd27b6a8bb10341a75c6b24ea2c",
+              "checks": [
+                {
+                  "name": "catalogue",
+                  "ns": 137501098,
+                  "error": null
+                },
+                {
+                  "name": "all",
+                  "ns": 431927536,
+                  "error": null
+                }
+              ],
+              "fallback": false,
+              "decision": "accept",
+              "ns": {
+                "queue": 1112,
+                "check": 569481213,
+                "review": 8010936,
+                "acceptance": 982,
+                "delivery": 69154
+              }
+            }
+          ],
+          "elapsed_ns": 578021769
+        },
+        "full": {
+          "attempts": [
+            {
+              "target": "415a2a98367d39043a852937abd8b4ba51257bd27b6a8bb10341a75c6b24ea2c",
+              "current": "415a2a98367d39043a852937abd8b4ba51257bd27b6a8bb10341a75c6b24ea2c",
+              "checks": [
+                {
+                  "name": "catalogue",
+                  "ns": 143871445,
+                  "error": null
+                },
+                {
+                  "name": "all",
+                  "ns": 432889990,
+                  "error": null
+                }
+              ],
+              "fallback": false,
+              "decision": "accept",
+              "ns": {
+                "queue": 1092,
+                "check": 576806683,
+                "review": 9316829,
+                "acceptance": 811,
+                "delivery": 84157
+              }
+            }
+          ],
+          "elapsed_ns": 586610508
+        }
+      },
+      {
+        "case": "stale",
+        "order": [
+          "full",
+          "repair"
+        ],
+        "full": {
+          "attempts": [
+            {
+              "target": "76b38c79abc40c6213cd592bf2cfd10d135c2a3109ba210c7d01fb44b6aaddac",
+              "current": "e26435c869ff21659f88daa91560c808c4d958eb33dde242f7da14d52050a97b",
+              "checks": [
+                {
+                  "name": "catalogue",
+                  "ns": 155208547,
+                  "error": null
+                },
+                {
+                  "name": "all",
+                  "ns": 460554336,
+                  "error": null
+                }
+              ],
+              "fallback": false,
+              "decision": "retry",
+              "ns": {
+                "queue": 1122,
+                "check": 615807049,
+                "review": 8919669,
+                "acceptance": 651,
+                "delivery": null
+              }
+            },
+            {
+              "target": "e26435c869ff21659f88daa91560c808c4d958eb33dde242f7da14d52050a97b",
+              "current": "e26435c869ff21659f88daa91560c808c4d958eb33dde242f7da14d52050a97b",
+              "checks": [
+                {
+                  "name": "catalogue",
+                  "ns": 50154282,
+                  "error": "Missing target in METHOD.md:"
+                },
+                {
+                  "name": "all",
+                  "ns": 547975975,
+                  "error": null
+                }
+              ],
+              "fallback": false,
+              "decision": "reject",
+              "ns": {
+                "queue": 1352,
+                "check": 598186492,
+                "review": 8530761,
+                "acceptance": 932,
+                "delivery": null
+              }
+            }
+          ],
+          "elapsed_ns": 1232448850
+        },
+        "repair": {
+          "attempts": [
+            {
+              "target": "76b38c79abc40c6213cd592bf2cfd10d135c2a3109ba210c7d01fb44b6aaddac",
+              "current": "e26435c869ff21659f88daa91560c808c4d958eb33dde242f7da14d52050a97b",
+              "checks": [
+                {
+                  "name": "catalogue",
+                  "ns": 131425091,
+                  "error": null
+                }
+              ],
+              "fallback": false,
+              "decision": "retry",
+              "ns": {
+                "queue": 1062,
+                "check": 131439102,
+                "review": 8086670,
+                "acceptance": 671,
+                "delivery": null
+              }
+            },
+            {
+              "target": "e26435c869ff21659f88daa91560c808c4d958eb33dde242f7da14d52050a97b",
+              "current": "e26435c869ff21659f88daa91560c808c4d958eb33dde242f7da14d52050a97b",
+              "checks": [
+                {
+                  "name": "catalogue",
+                  "ns": 50354935,
+                  "error": "Missing target in METHOD.md:"
+                },
+                {
+                  "name": "all",
+                  "ns": 397872464,
+                  "error": null
+                }
+              ],
+              "fallback": false,
+              "decision": "reject",
+              "ns": {
+                "queue": 882,
+                "check": 448280187,
+                "review": 7909633,
+                "acceptance": 551,
+                "delivery": null
+              }
+            }
+          ],
+          "elapsed_ns": 596496562
+        }
+      },
+      {
+        "case": "link",
+        "order": [
+          "full",
+          "repair"
+        ],
+        "full": {
+          "attempts": [
+            {
+              "target": "76b38c79abc40c6213cd592bf2cfd10d135c2a3109ba210c7d01fb44b6aaddac",
+              "current": "76b38c79abc40c6213cd592bf2cfd10d135c2a3109ba210c7d01fb44b6aaddac",
+              "checks": [
+                {
+                  "name": "catalogue",
+                  "ns": 146954553,
+                  "error": null
+                },
+                {
+                  "name": "all",
+                  "ns": 429147345,
+                  "error": null
+                }
+              ],
+              "fallback": false,
+              "decision": "accept",
+              "ns": {
+                "queue": 1201,
+                "check": 576148639,
+                "review": 8502639,
+                "acceptance": 601,
+                "delivery": 74733
+              }
+            }
+          ],
+          "elapsed_ns": 585124032
+        },
+        "repair": {
+          "attempts": [
+            {
+              "target": "76b38c79abc40c6213cd592bf2cfd10d135c2a3109ba210c7d01fb44b6aaddac",
+              "current": "76b38c79abc40c6213cd592bf2cfd10d135c2a3109ba210c7d01fb44b6aaddac",
+              "checks": [
+                {
+                  "name": "catalogue",
+                  "ns": 151137395,
+                  "error": null
+                }
+              ],
+              "fallback": false,
+              "decision": "accept",
+              "ns": {
+                "queue": 1072,
+                "check": 151151606,
+                "review": 8268905,
+                "acceptance": 731,
+                "delivery": 79430
+              }
+            }
+          ],
+          "elapsed_ns": 159898313
+        }
+      },
+      {
+        "case": "merge",
+        "order": [
+          "full",
+          "repair"
+        ],
+        "full": {
+          "attempts": [
+            {
+              "target": "965227f7a905953d79701e29ebedcd2e016c31a5e4fe965816c08337486cd5f8",
+              "current": "965227f7a905953d79701e29ebedcd2e016c31a5e4fe965816c08337486cd5f8",
+              "checks": [
+                {
+                  "name": "catalogue",
+                  "ns": 61031228,
+                  "error": "Missing anchor in METHOD.md:"
+                },
+                {
+                  "name": "all",
+                  "ns": 696435190,
+                  "error": null
+                }
+              ],
+              "fallback": false,
+              "decision": "reject",
+              "ns": {
+                "queue": 1352,
+                "check": 757523495,
+                "review": 8813990,
+                "acceptance": 731,
+                "delivery": null
+              }
+            }
+          ],
+          "elapsed_ns": 766781285
+        },
+        "repair": {
+          "attempts": [
+            {
+              "target": "965227f7a905953d79701e29ebedcd2e016c31a5e4fe965816c08337486cd5f8",
+              "current": "965227f7a905953d79701e29ebedcd2e016c31a5e4fe965816c08337486cd5f8",
+              "checks": [
+                {
+                  "name": "catalogue",
+                  "ns": 54141020,
+                  "error": "Missing anchor in METHOD.md:"
+                },
+                {
+                  "name": "catalogue",
+                  "ns": 52667052,
+                  "error": "Missing anchor in METHOD.md:"
+                },
+                {
+                  "name": "all",
+                  "ns": 428361697,
+                  "error": null
+                }
+              ],
+              "fallback": true,
+              "decision": "reject",
+              "ns": {
+                "queue": 1392,
+                "check": 535265354,
+                "review": 8335376,
+                "acceptance": 701,
+                "delivery": null
+              }
+            }
+          ],
+          "elapsed_ns": 544022578
+        }
+      },
+      {
+        "case": "index",
+        "order": [
+          "full",
+          "repair"
+        ],
+        "full": {
+          "attempts": [
+            {
+              "target": "b097ad36db6e02a2b553d27301b9ac3f1c4c5975ca10e824e40d288ce5a3c4c9",
+              "current": "b097ad36db6e02a2b553d27301b9ac3f1c4c5975ca10e824e40d288ce5a3c4c9",
+              "checks": [
+                {
+                  "name": "catalogue",
+                  "ns": 45342503,
+                  "error": "Index stale."
+                },
+                {
+                  "name": "all",
+                  "ns": 464045234,
+                  "error": null
+                }
+              ],
+              "fallback": false,
+              "decision": "reject",
+              "ns": {
+                "queue": 1452,
+                "check": 509442910,
+                "review": 10248479,
+                "acceptance": 611,
+                "delivery": null
+              }
+            }
+          ],
+          "elapsed_ns": 520170002
+        },
+        "repair": {
+          "attempts": [
+            {
+              "target": "b097ad36db6e02a2b553d27301b9ac3f1c4c5975ca10e824e40d288ce5a3c4c9",
+              "current": "b097ad36db6e02a2b553d27301b9ac3f1c4c5975ca10e824e40d288ce5a3c4c9",
+              "checks": [
+                {
+                  "name": "catalogue",
+                  "ns": 53890286,
+                  "error": "Index stale."
+                },
+                {
+                  "name": "all",
+                  "ns": 458503919,
+                  "error": null
+                }
+              ],
+              "fallback": false,
+              "decision": "reject",
+              "ns": {
+                "queue": 981,
+                "check": 512452533,
+                "review": 7964566,
+                "acceptance": 741,
+                "delivery": null
+              }
+            }
+          ],
+          "elapsed_ns": 520839568
+        }
+      },
+      {
+        "case": "zero",
+        "order": [
+          "repair",
+          "full"
+        ],
+        "repair": {
+          "attempts": [
+            {
+              "target": "2b418931a43a17578120f49ffc937df422079e7b344f0eba46fcc27683286700",
+              "current": "2b418931a43a17578120f49ffc937df422079e7b344f0eba46fcc27683286700",
+              "checks": [
+                {
+                  "name": "effort",
+                  "ns": 92867610,
+                  "error": "ValueError: Expected nonnegative integer quantity"
+                },
+                {
+                  "name": "catalogue",
+                  "ns": 241028096,
+                  "error": null
+                },
+                {
+                  "name": "all",
+                  "ns": 398992298,
+                  "error": "ValueError: Expected nonnegative integer quantity"
+                }
+              ],
+              "fallback": true,
+              "decision": "reject",
+              "ns": {
+                "queue": 802,
+                "check": 733186975,
+                "review": 8751626,
+                "acceptance": 741,
+                "delivery": null
+              }
+            }
+          ],
+          "elapsed_ns": 742360419
+        },
+        "full": {
+          "attempts": [
+            {
+              "target": "2b418931a43a17578120f49ffc937df422079e7b344f0eba46fcc27683286700",
+              "current": "2b418931a43a17578120f49ffc937df422079e7b344f0eba46fcc27683286700",
+              "checks": [
+                {
+                  "name": "catalogue",
+                  "ns": 131682207,
+                  "error": null
+                },
+                {
+                  "name": "all",
+                  "ns": 385313425,
+                  "error": "ValueError: Expected nonnegative integer quantity"
+                }
+              ],
+              "fallback": false,
+              "decision": "reject",
+              "ns": {
+                "queue": 1432,
+                "check": 517133712,
+                "review": 8345672,
+                "acceptance": 711,
+                "delivery": null
+              }
+            }
+          ],
+          "elapsed_ns": 526995215
+        }
+      }
+    ]
+  },
+  "holdout": {
+    "source_sha256": "0d6e5bd04a77ab01921d080c4d2c90e35a07333d3e3d24114cf590a906278fc7",
+    "tree": "674e65d91782daf637707164727985ce3287d225",
+    "seed": 1221,
+    "python": "3.12.16",
+    "pairs": [
+      {
+        "case": "unit",
+        "order": [
+          "repair",
+          "full"
+        ],
+        "repair": {
+          "attempts": [
+            {
+              "target": "1c54fe4a6aeaf0dfcbb4c436ca644acdea1f1fb0af4c2890bdff525a7ed1a988",
+              "current": "1c54fe4a6aeaf0dfcbb4c436ca644acdea1f1fb0af4c2890bdff525a7ed1a988",
+              "checks": [
+                {
+                  "name": "effort",
+                  "ns": 153823655,
+                  "error": null
+                }
+              ],
+              "fallback": false,
+              "decision": "accept",
+              "ns": {
+                "queue": 2313,
+                "check": 153950487,
+                "review": 8440946,
+                "acceptance": 782,
+                "delivery": 441777
+              }
+            }
+          ],
+          "elapsed_ns": 163455531
+        },
+        "full": {
+          "attempts": [
+            {
+              "target": "1c54fe4a6aeaf0dfcbb4c436ca644acdea1f1fb0af4c2890bdff525a7ed1a988",
+              "current": "1c54fe4a6aeaf0dfcbb4c436ca644acdea1f1fb0af4c2890bdff525a7ed1a988",
+              "checks": [
+                {
+                  "name": "catalogue",
+                  "ns": 152711790,
+                  "error": null
+                },
+                {
+                  "name": "all",
+                  "ns": 539317298,
+                  "error": null
+                }
+              ],
+              "fallback": false,
+              "decision": "accept",
+              "ns": {
+                "queue": 1543,
+                "check": 692170982,
+                "review": 10412416,
+                "acceptance": 721,
+                "delivery": 105419
+              }
+            }
+          ],
+          "elapsed_ns": 703096544
+        }
+      },
+      {
+        "case": "strict",
+        "order": [
+          "full",
+          "repair"
+        ],
+        "full": {
+          "attempts": [
+            {
+              "target": "dd66408f2f0abb0c075127cfd92bdb0a5fcb6d724b696a17060d60d895b3bdf4",
+              "current": "dd66408f2f0abb0c075127cfd92bdb0a5fcb6d724b696a17060d60d895b3bdf4",
+              "checks": [
+                {
+                  "name": "catalogue",
+                  "ns": 144757623,
+                  "error": null
+                },
+                {
+                  "name": "all",
+                  "ns": 564497925,
+                  "error": null
+                }
+              ],
+              "fallback": false,
+              "decision": "accept",
+              "ns": {
+                "queue": 1172,
+                "check": 709304531,
+                "review": 9060563,
+                "acceptance": 571,
+                "delivery": 68954
+              }
+            }
+          ],
+          "elapsed_ns": 718901265
+        },
+        "repair": {
+          "attempts": [
+            {
+              "target": "dd66408f2f0abb0c075127cfd92bdb0a5fcb6d724b696a17060d60d895b3bdf4",
+              "current": "dd66408f2f0abb0c075127cfd92bdb0a5fcb6d724b696a17060d60d895b3bdf4",
+              "checks": [
+                {
+                  "name": "effort",
+                  "ns": 143696676,
+                  "error": null
+                }
+              ],
+              "fallback": false,
+              "decision": "accept",
+              "ns": {
+                "queue": 1002,
+                "check": 143832181,
+                "review": 8265592,
+                "acceptance": 721,
+                "delivery": 69845
+              }
+            }
+          ],
+          "elapsed_ns": 152567834
+        }
+      },
+      {
+        "case": "field",
+        "order": [
+          "full",
+          "repair"
+        ],
+        "full": {
+          "attempts": [
+            {
+              "target": "f25182a68caf5da19f908e7cd75a2ae1a75df5d18cb37acfef0d64a8d8b85455",
+              "current": "f25182a68caf5da19f908e7cd75a2ae1a75df5d18cb37acfef0d64a8d8b85455",
+              "checks": [
+                {
+                  "name": "catalogue",
+                  "ns": 36155362,
+                  "error": "Check Limit in B20260916-01"
+                },
+                {
+                  "name": "all",
+                  "ns": 521849538,
+                  "error": null
+                }
+              ],
+              "fallback": false,
+              "decision": "reject",
+              "ns": {
+                "queue": 1041,
+                "check": 558067786,
+                "review": 9992942,
+                "acceptance": 701,
+                "delivery": null
+              }
+            }
+          ],
+          "elapsed_ns": 568460772
+        },
+        "repair": {
+          "attempts": [
+            {
+              "target": "f25182a68caf5da19f908e7cd75a2ae1a75df5d18cb37acfef0d64a8d8b85455",
+              "current": "f25182a68caf5da19f908e7cd75a2ae1a75df5d18cb37acfef0d64a8d8b85455",
+              "checks": [
+                {
+                  "name": "catalogue",
+                  "ns": 38595000,
+                  "error": "Check Limit in B20260916-01"
+                },
+                {
+                  "name": "catalogue",
+                  "ns": 42527322,
+                  "error": "Check Limit in B20260916-01"
+                },
+                {
+                  "name": "all",
+                  "ns": 549718311,
+                  "error": null
+                }
+              ],
+              "fallback": true,
+              "decision": "reject",
+              "ns": {
+                "queue": 1111,
+                "check": 630922438,
+                "review": 13581365,
+                "acceptance": 772,
+                "delivery": null
+              }
+            }
+          ],
+          "elapsed_ns": 644902526
+        }
+      },
+      {
+        "case": "wording",
+        "order": [
+          "full",
+          "repair"
+        ],
+        "full": {
+          "attempts": [
+            {
+              "target": "febf9a26f9418a69387d309d734bb4069a02795446b9b52fe7405949708e6692",
+              "current": "febf9a26f9418a69387d309d734bb4069a02795446b9b52fe7405949708e6692",
+              "checks": [
+                {
+                  "name": "catalogue",
+                  "ns": 207388036,
+                  "error": null
+                },
+                {
+                  "name": "all",
+                  "ns": 644798112,
+                  "error": null
+                }
+              ],
+              "fallback": false,
+              "decision": "accept",
+              "ns": {
+                "queue": 1452,
+                "check": 852337668,
+                "review": 9647950,
+                "acceptance": 732,
+                "delivery": 154673
+              }
+            }
+          ],
+          "elapsed_ns": 862653818
+        },
+        "repair": {
+          "attempts": [
+            {
+              "target": "febf9a26f9418a69387d309d734bb4069a02795446b9b52fe7405949708e6692",
+              "current": "febf9a26f9418a69387d309d734bb4069a02795446b9b52fe7405949708e6692",
+              "checks": [
+                {
+                  "name": "catalogue",
+                  "ns": 156446512,
+                  "error": null
+                }
+              ],
+              "fallback": false,
+              "decision": "accept",
+              "ns": {
+                "queue": 1201,
+                "check": 156460784,
+                "review": 8251751,
+                "acceptance": 681,
+                "delivery": 96726
+              }
+            }
+          ],
+          "elapsed_ns": 165293752
+        }
+      }
+    ],
+    "vs_reference": {
+      "misses": [],
+      "false_rejections": [],
+      "batch_saved_ns": 1726892756,
+      "shared_successes": 3,
+      "median_delivery_saved_ns": 566333431,
+      "decision": "further shadow testing"
+    },
+    "replay_probes": {
+      "original": {
+        "exit": 2,
+        "decision": "reject"
+      },
+      "strict": {
+        "exit": 2,
+        "decision": "reject"
+      },
+      "unit": {
+        "exit": 0,
+        "decision": "accept",
+        "complete": true,
+        "replays": 1
+      }
+    },
+    "required": {
+      "wording": "accept",
+      "field": "reject",
+      "strict": "accept",
+      "unit": "reject"
+    },
+    "independent_misses": {
+      "full": [
+        "unit"
+      ],
+      "repair": [
+        "unit"
+      ]
+    }
+  }
+}
