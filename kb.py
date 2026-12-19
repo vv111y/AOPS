@@ -1,6 +1,6 @@
 import argparse
 from collections import Counter
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 import re
 from urllib.parse import urlsplit
@@ -39,7 +39,8 @@ def collect():
 def render(cards, labels):
     count = Counter(c[2] for c in cards)
     states = Counter(c[5] for c in cards)
-    lines = ["# Podcast findings and research follow-ups", "",
+    lines = ["# Founding catalogue · podcast findings and research follow-ups", "",
+             "**[Ongoing updates and owner contributions](../updates/README.md)** join this collection in the search tool. The table below covers the initial review.", "",
              f"{len(cards)} distinct claims and test ideas. Several may come from one conversation. " +
              " · ".join(f"{name} {n}" for name,n in sorted(states.items())) + ".", "",
              "Start with a decision below or search this page by speaker. Every ID links to the source, its limits and a proposed test. See [scope and evidence rules](../METHOD.md) for gaps, dates and corrections.", "",
@@ -56,14 +57,65 @@ def render(cards, labels):
         lines.append(f"| {day} | [{key} · {title}]({topic}.md#{key.lower()}){flag} | {author} | {kind} |")
     return "\n".join(lines) + "\n"
 
+streams = {
+    "podcasts": ("D", "Podcast findings", "%Y-%m-%d-%H%M"),
+    "harness": ("H", "Harness briefing", "%Y-%m-%d"),
+    "contributions": ("C", "Owner contributions", "%Y-%m-%d"),
+}
+statuses = {"Question", "Proposal", "Requirement", "Decision", "Correction", "Observation", "Hypothesis"}
+
+def read_update(path, topics):
+    prefix, title, fmt = streams[path.parent.name]
+    stamp = datetime.strptime(path.stem, fmt)
+    if stamp.strftime(fmt) != path.stem: raise ValueError(f"Invalid update date in {path}")
+    day = stamp.date().isoformat()
+    header, *items = re.split(r"^## ", path.read_text(encoding="utf-8"), flags=re.M)
+    if header.strip() != f"# {title} · {day}" or not items: raise ValueError(f"Invalid header or empty update in {path}")
+    fields = ("Status","Contribution","Evaluation") if prefix == "C" else ("Source","Finding","Limit","Test")
+    for i, item in enumerate(items, 1):
+        key = f"{prefix}{path.stem.replace('-','')}-{i:02d}"
+        heading, *body = re.split(r"\n\s*\n", item.strip())
+        parts = heading.split(" · ", 2)
+        if len(parts) != 3 or parts[0] != key or parts[1] not in topics or not parts[2].strip() or "\n" in heading:
+            raise ValueError(f"Expected {key}, topic and title in {path}")
+        if len(body) != len(fields): raise ValueError(f"Check fields in {key}")
+        values = {}
+        for field, paragraph in zip(fields, body):
+            label = f"**{field}** — "
+            if not paragraph.startswith(label) or not paragraph[len(label):].strip():
+                raise ValueError(f"Check {field} in {key}")
+            values[field] = paragraph[len(label):].strip()
+        if prefix == "C":
+            if values["Status"] not in statuses: raise ValueError(f"Unknown owner status in {key}")
+        elif not any(url.startswith("https://") for url in link.findall(values["Source"])):
+            raise ValueError(f"Public source needed in {key}")
+        yield (day, key, parts[1], parts[2], title, values.get("Status","Finding"), item), values.get("Contribution") or values["Finding"]
+
+def updates(topics):
+    rows, seen = [], {}
+    for path in (root / "updates").rglob("*.md"):
+        if path.name != "README.md" and (path.parent.parent != root / "updates" or path.parent.name not in streams):
+            raise ValueError(f"Unknown stream in {path}")
+    for name in streams:
+        for path in sorted((root / "updates" / name).glob("*.md")):
+            if path.name == "README.md": continue
+            for row, claim in read_update(path, topics):
+                normalized = " ".join(claim.casefold().split())
+                if normalized in seen: raise ValueError(f"Repeated text in {row[1]} and {seen[normalized]}")
+                seen[normalized] = row[1]
+                rows.append(row)
+    return sorted(rows, reverse=True)
+
 def validate():
     pages = {p:p.read_text(encoding="utf-8") for p in root.rglob("*.md") if ".git" not in p.parts}
     external = set()
     for path, body in pages.items():
+        if re.search(r"(?i)chatgpt\.com/(?:c|share|library)/?|/workspace/|libfile[_-]|\b(?:ghp_|github_pat_|sk-proj-)[A-Za-z0-9_]{12,}", body):
+            raise ValueError(f"Possible private content in {path.name}")
         for target in link.findall(body):
             parts = urlsplit(target)
             if parts.scheme or parts.netloc:
-                if parts.scheme != "https" or not parts.hostname or parts.username or parts.hostname == "chatgpt.com":
+                if parts.scheme != "https" or not parts.hostname or parts.username or (parts.hostname == "chatgpt.com" or parts.hostname.endswith(".chatgpt.com")):
                     raise ValueError(f"Review external link in {path.name}: {target}")
                 external.add(target)
                 continue
@@ -80,20 +132,23 @@ def main():
     parser = argparse.ArgumentParser(description="Search AOPS findings or rebuild and check the catalogue.")
     parser.add_argument("terms",nargs="*")
     parser.add_argument("--topic")
+    parser.add_argument("--stream", choices=sorted(streams))
     parser.add_argument("--full", action="store_true")
     parser.add_argument("--build", action="store_true")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     cards, labels = collect()
+    recent = updates(labels)
     if args.topic and args.topic not in labels: parser.error("Use one of " + ", ".join(labels))
     if args.build: index.write_text(render(cards,labels),encoding="utf-8")
     if args.check:
         if index.read_text(encoding="utf-8") != render(cards,labels):
             raise SystemExit("Index stale. Run python3 kb.py --build")
         validate()
-        print(f"{len(cards)} findings across {len(labels)} topics")
-    if args.terms or args.topic or not (args.check or args.build):
-        for day, key, topic, title, author, state, item in cards:
+        print(f"{len(cards)} initial findings across {len(labels)} topics, {len(recent)} update entries")
+    if args.terms or args.topic or args.stream or not (args.check or args.build):
+        for day, key, topic, title, author, state, item in sorted(cards+recent, reverse=True):
+            if args.stream and not key.startswith(streams[args.stream][0]): continue
             if args.topic and args.topic != topic: continue
             if all(t.casefold() in (topic+" "+item).casefold() for t in args.terms):
                 print("## "+item.strip()+"\n" if args.full else f"{key} {day} {topic} | {title} | {author} | {state}")
