@@ -2,7 +2,7 @@
 
 **[Ongoing updates and owner contributions](../updates/README.md)** join this collection in the search tool. The table below covers the initial review.
 
-144 distinct claims and test ideas. Several may come from one conversation. Disputed detail 1 · Source checked 143.
+144 distinct claims and test ideas. Several may come from one conversation. Disputed detail 2 · Source checked 142.
 
 Start with a decision below or search this page by speaker. Every ID links to the source, its limits and a proposed test. See [scope and evidence rules](../METHOD.md) for gaps, dates and corrections.
 
@@ -136,7 +136,7 @@ Start with a decision below or search this page by speaker. Every ID links to th
 | 2026-10-25 | [P043 · Test the requested fix as well as regression safety](verification.md#p043) | AWS engineering | Follow-up |
 | 2026-10-24 | [P042 · Budget tool latency end to end](operations.md#p042) | Parag Agrawal | Interview |
 | 2026-10-23 | [P041 · Measure the availability of the whole inference path](operations.md#p041) | Nikesh Arora | Interview |
-| 2026-10-23 | [P040 · Distinguish prototype speed from production readiness](planning.md#p040) | Andy Jassy and the a16z hosts | Interview |
+| 2026-10-23 | [P040 · Distinguish prototype speed from production readiness](planning.md#p040) · **Disputed detail** | Andy Jassy and the a16z hosts | Interview |
 | 2026-10-23 | [P039 · Measure the cost threshold for adoption](economics.md#p039) | Andy Jassy | Interview |
 | 2026-10-22 | [P038 · Generate fresh problems with a known answer](verification.md#p038) | Steve Hsu | Interview |
 | 2026-10-22 | [P037 · Separate worker identity from reusable credentials](security.md#p037) | Google Cloud engineering | Follow-up |

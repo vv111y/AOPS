@@ -1,6 +1,18 @@
 # Experiments worth running
 
-The first priority is to establish whether a change improves accepted outcomes across the **whole** request. The sequence below is proposed. Only the synthetic [R0 exercise](recovery.md) has results here. No trial grants authority to access private data, start paid work or change a deployment.
+The first priority is to establish whether a change improves accepted outcomes across the **whole** request. The [R0 exercise](recovery.md) enumerates possible outcomes. The [E1 receipt checks](effort.md) and [R1 interruption trial](interruptions.md) now have local results. No trial grants authority to access private data, start paid work or change a deployment.
+
+## Current decisions · 19 December 2026
+
+| Study | Result available | Next decision |
+| --- | --- | --- |
+| E1 · effort | [462 loss and replay pairs](effort.md) identified the missing unit in each case | Run a paired comparison with actual recorded work before selecting a route. |
+| R1 · recovery | [Nine guarded fault cases](interruptions.md) produced no duplicates. A deliberately blind retry created two builds. | Establish the target service’s key lifetime and consistency before adopting automatic retries. |
+| D1 · delegation | Proposed | Charge every child request and include integration and review time. |
+| P1 · planning | Proposed | Test whether a second planner finds an important dependency missed by one. |
+| M1 · memory | Proposed | Test conflicting and revoked information before expanding persistent memory. |
+| S1 · controls | Proposed | Compare missed and unnecessary interventions under unchanged permissions. |
+| V1 · verification | Proposed | Measure selection misses against the full suite before suppressing any check. |
 
 ## Common design
 
@@ -26,7 +38,7 @@ Use archived or synthetic project states where a failing dependency competes wit
 
 ## R1 Interruption and recovery
 
-Extend [R0](recovery.md) to a disposable service. Inject a crash before submission, a lost response after acceptance, a duplicate callback, a stale revision, a late arrival and a revoked writer. Compare the service's effect count and revision with the controller's report. Include a cancellation with a child still running. **Acceptance** — zero duplicates, no stale result accepted, no success without a confirmed effect and all genuine uncertainty visible. Any unsupported guarantee narrows the recommendation to the tested service contract.
+The [local result](interruptions.md) extends [R0](recovery.md) to a disposable service. To repeat on another backend, use the following protocol. Inject a crash before submission, a lost response after acceptance, a duplicate callback, a stale revision, a late arrival and a revoked writer. Compare the service's effect count and revision with the controller's report. Include a cancellation with a child still running. **Acceptance** — zero duplicates, no stale result accepted, no success without a confirmed effect and all genuine uncertainty visible. Any unsupported guarantee narrows the recommendation to the tested service contract.
 
 ## M1 Memory under change
 

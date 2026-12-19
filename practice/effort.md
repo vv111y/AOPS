@@ -17,6 +17,8 @@ Keep a stable request identifier, work class, risk, baseline, acceptance observa
 
 For comparable work, divide **all** measured spend by accepted requests. Show failures, coverage of metering and the follow-up denominator beside that number. With no accepted results, report total consumed and zero accepted. When severity or value differs, compare within class or use an explicit value model decided before scoring. [AI Agents That Matter](https://arxiv.org/abs/2407.01502v1) motivates joint evaluation of cost and accuracy and careful holdouts.
 
+Run the [E1 accounting check](../lab/effort.md) before comparing routes. It tests whether every expected attempt has a receipt in the right unit, including replacements and failed attempts.
+
 ## A routing decision with a reversal
 
 Illustrative batch of ten equivalent requests. All amounts below use the same hypothetical currency. All failures are charged.

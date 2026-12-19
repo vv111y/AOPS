@@ -52,7 +52,7 @@ Choose the highest-value unclaimed assignment the worker can complete. Before di
 | Budget and stop | One draft and one correction round. Stop on ambiguity about which original source is authoritative. |
 | Return | Artifact, exact command and result, unresolved assumption, and any change outside scope requested for later review |
 
-A worker returns evidence and then stops. Suggested follow-up competes with the entire queue. A single integrator reconciles outputs, reruns checks on the combined revision and records remaining risk. If the queue is empty, end the epoch. Before a long unattended period, reserve enough time for reconciliation and cancellation. Do not begin a task that cannot reach a safe handoff.
+A worker returns evidence and then stops. Suggested follow-up competes with the entire queue. A single integrator reconciles outputs, reruns checks on the combined revision and records remaining risk. Before an unattended run, prepare [enough authorized successors](../updates/contributions/2026-12-19.md#c20261219-25--planning--prepare-enough-authorized-work-for-unattended-intervals) for a fast completion scenario. Distinguish a lack of approved work from missing resources. If the queue is empty and no approved successor qualifies, end the epoch. Before a long unattended period, reserve enough time for reconciliation and cancellation. Do not begin a task that cannot reach a safe handoff.
 
 ## Across projects
 

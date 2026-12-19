@@ -21,7 +21,7 @@ class UpdateTests(unittest.TestCase):
 
 ## H20261218-01 · operations · Test a job
 
-**Source** — [Engineering report](https://example.org/report)
+**Source** — [Engineering report](https://example.org/report) · 18 December 2026
 
 **Finding** — One run completed.
 
@@ -62,9 +62,36 @@ class UpdateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"Expected B20261218"): kb.updates({"operations"})
 
     def test_private_links_are_rejected(self):
-        for value in ["https://chatgpt.com/c/example","https://reader@example.org/private"]:
+        for value in ["https://chatgpt.com/c/example","https://reader@example.org/private",
+                      "https://localhost/doc","https://127.0.0.1/a","https://[::1]/",
+                      "https://intranet.local/file","https://example.org/start?token=private",
+                      "https://example.org/?%73ig=private","https://example.org/start?access_token=private"]:
             self.path.write_text(self.text.replace("https://example.org/report",value), encoding="utf-8")
-            with self.assertRaises(ValueError): kb.validate()
+            with self.subTest(value=value), self.assertRaises(ValueError) as error: kb.validate()
+            self.assertNotIn(value,str(error.exception))
+
+    def test_wrong_slot_with_consistent_identifier(self):
+        for stream, label, stamp, prefix, message in [
+            ("harness","Harness briefing","2026-12-17","H","Friday"),
+            ("podcasts","Podcast findings","2026-12-18-0922","D","UTC hour")
+        ]:
+            path = self.root / "updates" / stream / (stamp+".md")
+            path.parent.mkdir(exist_ok=True)
+            body = self.text.replace("H20261218",prefix+stamp.replace("-",""))
+            path.write_text(body.replace("Harness briefing",label).replace("2026-12-18",stamp[:10]),encoding="utf-8")
+            with self.assertRaisesRegex(ValueError,message): kb.updates({"operations"})
+            path.unlink()
+
+    def test_url_alone_cannot_date_the_evidence(self):
+        body = self.text.replace(" · 18 December 2026","").replace("/report","/2026/report")
+        self.path.write_text(body,encoding="utf-8")
+        with self.assertRaisesRegex(ValueError,"source year"): kb.updates({"operations"})
+
+    def test_repeated_founding_finding(self):
+        item = ("P001\n\n**An earlier finding**\n\n2026-12-10 · [Team](https://example.org) · "
+                "Source checked ·\nTalk · Results\n\nONE  run completed.\n\n**Limit** — One case.\n\n**Test** — Repeat.")
+        card = ("2026-12-10","P001","operations","An earlier finding","Team","Source checked",item)
+        with self.assertRaisesRegex(ValueError,"Repeated text.*P001"): kb.updates({"operations"},[card])
 
     def test_contribution_keeps_status(self):
         p = self.root / "updates" / "contributions" / self.path.name

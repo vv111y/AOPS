@@ -125,12 +125,12 @@ Sansbury estimated that production errors, telemetry anomalies, bug reports or f
 
 **Distinguish prototype speed from production readiness**
 
-2026-10-23 · [Andy Jassy and the a16z hosts](https://smashnotes.com/p/a16z/e/amazon-ceo-andy-jassy-on-the-220-billion-ai-buildout/transcript) · Source checked ·
+2026-10-23 · [Andy Jassy and the a16z hosts](https://smashnotes.com/p/a16z/e/amazon-ceo-andy-jassy-on-the-220-billion-ai-buildout/transcript) · Disputed detail ·
 Interview · The a16z Show, team size and Bedrock discussion.
 
 The hosts cited a six-engineer, 76-day inference rewrite against an estimate that 40 people would have needed a year. Jassy separately described a small team building a near-shippable weekend prototype.
 
-**Limit** — The larger team is a counterfactual estimate. A prototype omits unknown release and maintenance work.
+**Limit** — The larger team is a counterfactual estimate. A prototype omits unknown release and maintenance work. The written account gives 76 days. Jassy later recalled about 65 days. See [D202612191500-02](../updates/podcasts/2026-12-19-1500.md#d202612191500-02--verification--reconcile-inconsistent-duration-estimates-for-the-same-migration) before using either figure.
 
 **Test** — Track time to prototype, accepted deployment and stable operation separately, including review effort in each interval.
 

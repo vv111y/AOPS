@@ -32,4 +32,4 @@ Replay saved model responses to reproduce the surrounding workflow. Replace exte
 
 For a repair, identify the precise affected records, compare their versions with the last valid snapshot and protect concurrent legitimate edits. Rehearse the compensating change on a copy. Verify restored records, untouched records and any effects that cannot be reversed. A wholesale restore can cause a second incident.
 
-The [small executable exercise](../lab/recovery.md) demonstrates ambiguity after dispatch. The [harness chapter](../research/harness.md) gives candidate implementations.
+The [eight possible histories](../lab/recovery.md) demonstrate ambiguity after dispatch. The [SQLite trial](../lab/interruptions.md) exercises process exits, late submissions and callbacks against persisted state. The [harness chapter](../research/harness.md) gives candidate implementations.
