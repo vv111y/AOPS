@@ -50,6 +50,17 @@ class UpdateTests(unittest.TestCase):
         p.write_text(self.text.replace("H20261218","D202612180900").replace("Harness briefing","Podcast findings"), encoding="utf-8")
         with self.assertRaisesRegex(ValueError,"Repeated text"): kb.updates({"operations"})
 
+    def test_daily_briefing_and_harness_same_day(self):
+        p = self.root / "updates" / "daily" / self.path.name
+        p.parent.mkdir()
+        daily = self.text.replace("H20261218","B20261218").replace("Harness briefing","Daily briefing")
+        p.write_text(daily,encoding="utf-8")
+        with self.assertRaisesRegex(ValueError,"Repeated text"): kb.updates({"operations"})
+        p.write_text(daily.replace("One run completed.","A separate finding."),encoding="utf-8")
+        self.assertEqual({r[1] for r in kb.updates({"operations"})},{"B20261218-01","H20261218-01"})
+        p.write_text(daily.replace("B20261218-01","D20261218-01"),encoding="utf-8")
+        with self.assertRaisesRegex(ValueError,"Expected B20261218"): kb.updates({"operations"})
+
     def test_private_links_are_rejected(self):
         for value in ["https://chatgpt.com/c/example","https://reader@example.org/private"]:
             self.path.write_text(self.text.replace("https://example.org/report",value), encoding="utf-8")
