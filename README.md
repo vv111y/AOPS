@@ -67,4 +67,4 @@ All [seven studies](lab/experiments.md) now have local results. Start with the [
 
 The [accounting check](lab/effort.md) detects a missing charge even when a duplicate keeps the row count unchanged. The [interruption trial](lab/interruptions.md) compares recovery with a blind retry against a disposable SQLite service.
 
-[MIT license](LICENSE) for repository contributions. Linked publications remain subject to their own terms.
+[MITNC-1.0](LICENSE) (source-available) for original repository contributions. Linked publications remain subject to their own terms. Earlier revisions distributed under MIT retain their original license; this change does not alter third-party licensing.
