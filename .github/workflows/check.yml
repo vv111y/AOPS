@@ -2,6 +2,11 @@ name: AOPS checks
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'updates/podcasts/*.md'
+      - 'updates/daily/*.md'
+      - 'updates/harness/*.md'
+      - 'updates/contributions/*.md'
   pull_request:
     branches: [main]
 
@@ -16,7 +21,20 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
+          fetch-depth: 2
       - name: Validate catalogue and dated updates
         run: python3 kb.py --check
+      - name: Select regression tests
+        id: scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]] &&
+             git diff --quiet HEAD^1 HEAD -- . \
+               ':(exclude,glob)updates/podcasts/*.md' ':(exclude,glob)updates/daily/*.md' \
+               ':(exclude,glob)updates/harness/*.md' ':(exclude,glob)updates/contributions/*.md'; then
+            echo 'records_only=true' >> "$GITHUB_OUTPUT"
+          fi
       - name: Run offline regression tests
+        if: steps.scope.outputs.records_only != 'true'
         run: python3 -m unittest discover -s lab -v
